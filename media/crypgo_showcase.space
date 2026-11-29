@@ -1,0 +1,293 @@
+space "Crypgo — Fast & Secure Cryptocurrency Exchange (.space Edition)" (version: "0.9.0", author: "SpaceIDE Showcase", hide_author: true, hide_theme_icon: true, hide_title_banner: true) {
+
+    @theme {
+        mode: dark
+        background: #000510
+        surface: rgba(11, 18, 32, 0.92)
+        accent: #99e39e
+        link_color: #99e39e
+        border: rgba(153, 227, 158, 0.22)
+        text_primary: #f8fafc
+        text_muted: #94a3b8
+        font_heading: "helvetica"
+        font_body: "system-ui"
+        font_mono: "consolas"
+        font_size: "14px"
+        heading_size: "32px"
+        subheading_size: "18px"
+        page_margin: "0px"
+    }
+
+    @state {
+        trade_mode: "buy"
+        active_coin: "btc"
+        plan_tier: "pro"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    navbar "CRYPGO // .SPACE" (full_width: true, background: "#050b18", border_color: "rgba(153, 227, 158, 0.20)", align: "center", margin_y: "0px") {
+        nav_link "Markets" (href: "#markets")
+        nav_link "Features" (href: "#features")
+        nav_link "Workflow" (href: "#workflow")
+        nav_link "Portfolio" (href: "#portfolio")
+        nav_link "FAQ" (href: "#faq")
+        nav_link "Buy Mode" (set: "trade_mode=buy")
+        nav_link "Sell Mode" (set: "trade_mode=sell")
+    }
+
+    div (max_width: "1120px", lock_middle: "true", position: "center", padding: "24px") {
+
+        grid (columns: "12", gap: "20") {
+            panel (span: "7", padding: "28px", background: "rgba(8, 15, 28, 0.88)", border_color: "rgba(153, 227, 158, 0.28)", radius: "14px", snap_vertical: true) {
+                badge "NEXT-GEN .SPACE FINTECH ENGINE • ZERO JAVASCRIPT" (background: "rgba(153, 227, 158, 0.16)", color: "#99e39e")
+                h1 "Fast and Secure Cryptocurrency Exchange" (size: "38px", color: "#ffffff", margin_y: "10px")
+                p (color: "#94a3b8", size: "15px", margin_y: "8px") {
+                    "Trade Bitcoin, Ethereum, Solana, and 180+ digital assets with sub-second settlement, hardware-grade cold vault security, and native GPU-rendered clarity inside SpaceBrowser."
+                }
+                row (gap: "12", margin_y: "14px") {
+                    button "Start Trading Now →" (background: "#99e39e", color: "#000510", radius: "8px", set: "trade_mode=buy")
+                    button "Explore Live Markets" (background: "#0f172a", color: "#f8fafc", border_color: "rgba(153, 227, 158, 0.45)", radius: "8px", href: "#markets")
+                }
+                row (gap: "10", margin_y: "6px") {
+                    badge "✓ 0.05% Maker Fee" (background: "rgba(15, 23, 42, 0.9)", color: "#cbd5e1")
+                    badge "✓ Cold Vault Custody" (background: "rgba(15, 23, 42, 0.9)", color: "#cbd5e1")
+                    badge "✓ Instant Settlement" (background: "rgba(15, 23, 42, 0.9)", color: "#cbd5e1")
+                }
+            }
+
+            panel "INSTANT DESK // LIVE STATE" (span: "5", padding: "22px", background: "rgba(11, 20, 36, 0.96)", border_color: "rgba(153, 227, 158, 0.42)", radius: "14px", snap_vertical: true, use: "pulse_glow") {
+                row (gap: "8", align: "center") {
+                    button "Buy Crypto" (set: "trade_mode=buy", background: "#99e39e", color: "#000510", radius: "6px")
+                    button "Sell Crypto" (set: "trade_mode=sell", background: "#1e293b", color: "#e2e8f0", radius: "6px")
+                }
+                row (gap: "6", align: "center", margin_y: "8px") {
+                    button "BTC" (set: "active_coin=btc", radius: "6px")
+                    button "ETH" (set: "active_coin=eth", radius: "6px")
+                    button "SOL" (set: "active_coin=sol", radius: "6px")
+                    button "ADA" (set: "active_coin=ada", radius: "6px")
+                }
+                card (open_if: "@state.active_coin == btc", background: "rgba(0, 5, 16, 0.72)", border_color: "rgba(153, 227, 158, 0.25)", padding: "14px", radius: "10px") {
+                    h3 "Bitcoin (BTC / USD)" (color: "#99e39e", size: "17px")
+                    h2 "$94,280.50" (color: "#ffffff", size: "26px")
+                    p (color: "#99e39e", size: "12.5px") { "+4.82% (24h) • 24h Vol: $38.4B" }
+                    meter (min: 0.0, max: 1.0, low: 0.3, high: 0.75, optimum: 0.9, value: "0.88")
+                }
+                card (open_if: "@state.active_coin == eth", background: "rgba(0, 5, 16, 0.72)", border_color: "rgba(153, 227, 158, 0.25)", padding: "14px", radius: "10px") {
+                    h3 "Ethereum (ETH / USD)" (color: "#99e39e", size: "17px")
+                    h2 "$3,642.15" (color: "#ffffff", size: "26px")
+                    p (color: "#99e39e", size: "12.5px") { "+3.14% (24h) • 24h Vol: $19.2B" }
+                    meter (min: 0.0, max: 1.0, low: 0.3, high: 0.75, optimum: 0.9, value: "0.81")
+                }
+                card (open_if: "@state.active_coin == sol", background: "rgba(0, 5, 16, 0.72)", border_color: "rgba(153, 227, 158, 0.25)", padding: "14px", radius: "10px") {
+                    h3 "Solana (SOL / USD)" (color: "#99e39e", size: "17px")
+                    h2 "$218.40" (color: "#ffffff", size: "26px")
+                    p (color: "#99e39e", size: "12.5px") { "+7.91% (24h) • 24h Vol: $8.6B" }
+                    meter (min: 0.0, max: 1.0, low: 0.3, high: 0.75, optimum: 0.9, value: "0.94")
+                }
+                card (open_if: "@state.active_coin == ada", background: "rgba(0, 5, 16, 0.72)", border_color: "rgba(153, 227, 158, 0.25)", padding: "14px", radius: "10px") {
+                    h3 "Cardano (ADA / USD)" (color: "#99e39e", size: "17px")
+                    h2 "$1.14" (color: "#ffffff", size: "26px")
+                    p (color: "#99e39e", size: "12.5px") { "+2.45% (24h) • 24h Vol: $2.1B" }
+                    meter (min: 0.0, max: 1.0, low: 0.3, high: 0.75, optimum: 0.9, value: "0.72")
+                }
+                p (open_if: "@state.trade_mode == buy", color: "#cbd5e1", size: "12.5px", margin_y: "6px") {
+                    "Order Mode: Instant Buy • Zero hidden spread • Protected by multi-sig vault."
+                }
+                p (open_if: "@state.trade_mode == sell", color: "#fde68a", size: "12.5px", margin_y: "6px") {
+                    "Order Mode: Instant Sell • Direct settlement to USD or stablecoin balance."
+                }
+            }
+        }
+
+        row (use: "marquee", speed: "52px", height: "42px", background: "rgba(153, 227, 158, 0.06)") {
+            badge "⚡ BTC $94,280 (+4.82%)" (background: "rgba(11, 18, 32, 0.95)", color: "#99e39e")
+            badge "💎 ETH $3,642 (+3.14%)" (background: "rgba(11, 18, 32, 0.95)", color: "#99e39e")
+            badge "🚀 SOL $218.40 (+7.91%)" (background: "rgba(11, 18, 32, 0.95)", color: "#99e39e")
+            badge "🔷 ADA $1.14 (+2.45%)" (background: "rgba(11, 18, 32, 0.95)", color: "#99e39e")
+            badge "✨ POWERED BY modules/motion.scm • ZERO JS" (background: "rgba(11, 18, 32, 0.95)", color: "#cbd5e1")
+        }
+
+        div (id: "markets", margin_y: "28px", use: "scroll_reveal") {
+            h2 "Top Crypto Coins Updates" (align: "center", color: "#ffffff", size: "26px")
+            p (align: "center", color: "#94a3b8", margin_y: "6px") {
+                "Real-time market pulse across the most liquid assets on the Crypgo engine."
+            }
+            grid (columns: "12", gap: "14") {
+                card (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.92)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    badge "BTC • #1" (background: "rgba(153, 227, 158, 0.16)", color: "#99e39e")
+                    h3 "Bitcoin" (color: "#ffffff", size: "18px", margin_y: "4px")
+                    h2 "$94,280" (color: "#99e39e", size: "22px")
+                    p (color: "#94a3b8", size: "12px") { "+4.82% today • Cap $1.86T" }
+                    progress (max: 100, value: "92")
+                }
+                card (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.92)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    badge "ETH • #2" (background: "rgba(153, 227, 158, 0.16)", color: "#99e39e")
+                    h3 "Ethereum" (color: "#ffffff", size: "18px", margin_y: "4px")
+                    h2 "$3,642" (color: "#99e39e", size: "22px")
+                    p (color: "#94a3b8", size: "12px") { "+3.14% today • Cap $438B" }
+                    progress (max: 100, value: "84")
+                }
+                card (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.92)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    badge "SOL • #3" (background: "rgba(153, 227, 158, 0.16)", color: "#99e39e")
+                    h3 "Solana" (color: "#ffffff", size: "18px", margin_y: "4px")
+                    h2 "$218.40" (color: "#99e39e", size: "22px")
+                    p (color: "#94a3b8", size: "12px") { "+7.91% today • Cap $103B" }
+                    progress (max: 100, value: "95")
+                }
+                card (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.92)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    badge "ADA • #4" (background: "rgba(153, 227, 158, 0.16)", color: "#99e39e")
+                    h3 "Cardano" (color: "#ffffff", size: "18px", margin_y: "4px")
+                    h2 "$1.14" (color: "#99e39e", size: "22px")
+                    p (color: "#94a3b8", size: "12px") { "+2.45% today • Cap $40B" }
+                    progress (max: 100, value: "74")
+                }
+            }
+        }
+
+        grid (columns: "12", gap: "14") {
+            card (span: "3", padding: "20px", align: "center", background: "rgba(153, 227, 158, 0.06)", border_color: "rgba(153, 227, 158, 0.28)", radius: "12px", use: "scroll_reveal") {
+                h2 "12M+" (color: "#99e39e", size: "30px", align: "center", use: "count_up")
+                p (color: "#cbd5e1", align: "center", size: "13px") { "Verified Global Traders" }
+            }
+            card (span: "3", padding: "20px", align: "center", background: "rgba(153, 227, 158, 0.06)", border_color: "rgba(153, 227, 158, 0.28)", radius: "12px", use: "scroll_reveal", delay: "100ms") {
+                h2 "24/7" (color: "#99e39e", size: "30px", align: "center")
+                p (color: "#cbd5e1", align: "center", size: "13px") { "Institutional Support" }
+            }
+            card (span: "3", padding: "20px", align: "center", background: "rgba(153, 227, 158, 0.06)", border_color: "rgba(153, 227, 158, 0.28)", radius: "12px", use: "scroll_reveal", delay: "200ms") {
+                h2 "180+" (color: "#99e39e", size: "30px", align: "center", use: "count_up")
+                p (color: "#cbd5e1", align: "center", size: "13px") { "Supported Digital Assets" }
+            }
+            card (span: "3", padding: "20px", align: "center", background: "rgba(153, 227, 158, 0.06)", border_color: "rgba(153, 227, 158, 0.28)", radius: "12px", use: "scroll_reveal", delay: "300ms") {
+                h2 "$48B+" (color: "#99e39e", size: "30px", align: "center", use: "count_up")
+                p (color: "#cbd5e1", align: "center", size: "13px") { "Quarterly Trading Volume" }
+            }
+        }
+
+        div (id: "workflow", margin_y: "28px", use: "scroll_reveal") {
+            h2 "Built for Speed from Idea to Execution" (align: "center", color: "#ffffff", size: "26px")
+            p (align: "center", color: "#94a3b8", margin_y: "6px") {
+                "Four clean stages engineered for institutional reliability and effortless daily trading."
+            }
+            grid (columns: "12", gap: "14") {
+                panel "01 • PLANNING" (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.90)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    h3 "Planning" (color: "#99e39e", size: "17px")
+                    p (color: "#94a3b8", size: "13px") { "Map your asset allocation, risk thresholds, and recurring buy schedules in seconds." }
+                }
+                panel "02 • REFINEMENT" (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.90)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    h3 "Refinement" (color: "#99e39e", size: "17px")
+                    p (color: "#94a3b8", size: "13px") { "Optimize limit orders and multi-chain routing with transparent fee previews." }
+                }
+                panel "03 • PROTOTYPE" (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.90)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    h3 "Prototype" (color: "#99e39e", size: "17px")
+                    p (color: "#94a3b8", size: "13px") { "Simulate strategies against live order-book depth before committing capital." }
+                }
+                panel "04 • SUPPORT" (span: "3", padding: "18px", background: "rgba(11, 18, 32, 0.90)", border_color: "rgba(153, 227, 158, 0.22)", radius: "12px", snap_vertical: true) {
+                    h3 "Support" (color: "#99e39e", size: "17px")
+                    p (color: "#94a3b8", size: "13px") { "Round-the-clock human specialists and automated anomaly alerts keep accounts safe." }
+                }
+            }
+        }
+
+        div (id: "portfolio", margin_y: "28px", use: "scroll_reveal") {
+            grid (columns: "12", gap: "18") {
+                panel "PORTFOLIO ARCHITECTURE" (span: "6", padding: "24px", background: "rgba(11, 18, 32, 0.94)", border_color: "rgba(153, 227, 158, 0.28)", radius: "14px", snap_vertical: true) {
+                    h2 "Create your cryptocurrency portfolio today" (color: "#ffffff", size: "24px")
+                    p (color: "#94a3b8", size: "14px", margin_y: "8px") {
+                        "Crypgo combines hardware-grade custody, instant cross-pair swaps, and zero-overhead native rendering into one unified desk."
+                    }
+                    ul (bullets: true, color: "#e2e8f0") {
+                        li { "Manage your portfolio — unified P&L tracking across spot and staked positions" }
+                        li { "Vault protection — 98% offline multi-signature cold storage with instant audit proof" }
+                        li { "Mobile & Desktop sync — native low-latency performance without heavy web bundles" }
+                        li { "100% Secure — cryptographic Ed25519 signing built directly into the client" }
+                    }
+                }
+                panel "LIVE LIQUIDITY WAVEFORM" (span: "6", padding: "24px", background: "rgba(11, 18, 32, 0.94)", border_color: "rgba(153, 227, 158, 0.28)", radius: "14px", snap_vertical: true) {
+                    h3 "Order-Book Depth & Engine Telemetry" (color: "#99e39e", size: "17px")
+                    canvas "Live Harmonic Market Depth" (height: 110px) {
+                        mode: sine_grid
+                    }
+                    label "Matching Engine Uptime (99.99%)"
+                    meter (min: 0.0, max: 1.0, low: 0.5, high: 0.9, optimum: 0.99, value: "0.99")
+                    label "Cold-Vault Reserve Coverage (100%)"
+                    progress (max: 100, value: "100")
+                    pre (wrap: true) {
+                        "@state { trade_mode: \"buy\", active_coin: \"btc\" }\n// Zero JavaScript • Zero React • 100% Native .space"
+                    }
+                }
+            }
+        }
+
+        div (id: "faq", margin_y: "28px", use: "scroll_reveal") {
+            h2 "Learn more about Crypgo" (align: "center", color: "#ffffff", size: "26px")
+            p (align: "center", color: "#94a3b8", margin_y: "6px") {
+                "Click any question below to expand — powered natively by .space collapsible blocks."
+            }
+            panel (span: "12", padding: "20px", background: "rgba(11, 18, 32, 0.90)", border_color: "rgba(153, 227, 158, 0.22)", radius: "14px") {
+                details (open: true) {
+                    summary "What makes Crypgo faster than traditional web exchanges?"
+                    p (color: "#cbd5e1") {
+                        "This entire page runs natively in SpaceBrowser's Rust GPU engine with zero JavaScript frameworks, zero hydration lag, and instant @state tab switching."
+                    }
+                }
+                details {
+                    summary "How are digital assets protected inside Crypgo vaults?"
+                    p (color: "#cbd5e1") {
+                        "98% of customer funds are held in air-gapped multi-signature cold vaults with real-time cryptographic proof-of-reserves."
+                    }
+                }
+                details {
+                    summary "Can I edit this template visually in SpaceIDE?"
+                    p (color: "#cbd5e1") {
+                        "Yes! Click IDE in the top toolbar to drag column spans, swap colors, add live SQLite tables, or edit the .space source side-by-side."
+                    }
+                }
+                details {
+                    summary "Which cryptocurrencies are supported at launch?"
+                    p (color: "#cbd5e1") {
+                        "Over 180 major assets including Bitcoin (BTC), Ethereum (ETH), Solana (SOL), Cardano (ADA), and regulated USD stablecoins."
+                    }
+                }
+            }
+        }
+
+        panel (span: "12", padding: "28px", align: "center", background: "rgba(153, 227, 158, 0.10)", border_color: "rgba(153, 227, 158, 0.45)", radius: "16px", use: "pulse_glow") {
+            h2 "Be the first to use Crypgo on .space!" (align: "center", color: "#ffffff", size: "26px")
+            p (align: "center", color: "#cbd5e1", margin_y: "6px") {
+                "Built in pure .space code — open it in SpaceIDE to customize every block, color, and metric."
+            }
+            row (align: "center", gap: "12", margin_y: "10px") {
+                button "Launch Instant Desk" (background: "#99e39e", color: "#000510", radius: "8px", set: "active_coin=btc")
+                button "Switch to Solana (SOL)" (background: "#0f172a", color: "#99e39e", border_color: "#99e39e", radius: "8px", set: "active_coin=sol")
+            }
+        }
+
+        footer (margin_y: "24px", padding: "20px", border_color: "rgba(153, 227, 158, 0.16)") {
+            grid (columns: "12", gap: "16") {
+                div (span: "4") {
+                    h3 "CRYPGO // .SPACE" (color: "#99e39e", size: "16px")
+                    p (color: "#94a3b8", size: "12.5px") { "A native .space recreation of a modern dark fintech landing page — zero JS, 100% SpaceIDE editable." }
+                }
+                div (span: "4") {
+                    h3 "Platform" (color: "#ffffff", size: "14px")
+                    ul (list_style: "none") {
+                        li { link "Live Markets" (href: "#markets") }
+                        li { link "4-Step Workflow" (href: "#workflow") }
+                        li { link "Portfolio Security" (href: "#portfolio") }
+                    }
+                }
+                div (span: "4") {
+                    h3 "Resources" (color: "#ffffff", size: "14px")
+                    ul (list_style: "none") {
+                        li { link "Frequently Asked Questions" (href: "#faq") }
+                        li { link "Zen Garden Translated Archive" (href: "zengarden_all_index.space") }
+                        li { link "Return to Starship Bridge" (href: "space://home.space") }
+                    }
+                }
+            }
+        }
+    }
+}
