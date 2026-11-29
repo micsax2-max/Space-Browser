@@ -1,0 +1,45 @@
+space "Space Universe — Live N-Body Gravitational Simulator (.space Web App)" (version: "1.0.0", author: "SpaceIDE Showcase", hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #04060e
+        surface: #0c1220
+        border: rgba(56, 189, 248, 0.30)
+        text_primary: #f8fafc
+        text_muted: #94a3b8
+        accent: #38bdf8
+        link_color: #38bdf8
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @state {
+        studio_theme: "dark_space"
+    }
+
+    @module {
+        src: "modules/universe.scm"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    @module {
+        src: "modules/moment.scm"
+    }
+
+    navbar "SPACE UNIVERSE // N-BODY WEB APP" (use: "studio_nav", href: "zen_space_universe.space") {
+        nav_link "UNIVERSE SIM" (href: "zen_space_universe.space")
+        nav_link "ALL .SCM DEMOS" (href: "zen_scm_showcase.space")
+        nav_link "STUDIO CONSOLE" (href: "zen_studio_console.space")
+        nav_link "BRIDGE HOME" (href: "space://home.space")
+    }
+
+    row (align: "center", gap: "12px") {
+        badge "🌌 NATIVE RUST BARNES-HUT N-BODY ENGINE (0 KB JS)"
+        badge "00:00:00" (use: "moment_clock", format: "HH:mm:ss")
+    }
+
+    panel "Space Universe — Live N-Body Gravitational Simulator" (use: "space_universe", height: "740px")
+}

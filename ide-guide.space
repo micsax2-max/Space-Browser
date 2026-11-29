@@ -1,0 +1,162 @@
+space "Internet 2 — Learn SpaceIDE: Visual Website Builder Guide" (version: "0.9.0", author: "Michael & Anne Saxon", hide_author: true, hide_theme_icon: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #050811
+        surface: rgba(11, 18, 34, 0.88)
+        accent: #38bdf8
+        border: rgba(56, 189, 248, 0.30)
+        text_primary: #f0f6fc
+        text_muted: #94a3b8
+        font_heading: helvetica
+        font_body: system-ui
+        font_mono: "consolas / menlo"
+        font_display: impact
+        font_size: 14px
+        heading_size: 26px
+        subheading_size: 16px
+    }
+    @ambient {
+        src: "media/galaxy_soundscape.wav"
+        volume: 0.16
+    }
+    @module {
+        src: "media/modules/motion.scm"
+    }
+    @module {
+        src: "media/modules/gsap.scm"
+    }
+    @module {
+        src: "media/modules/moment.scm"
+    }
+    @module {
+        src: "media/modules/pageturn.scm"
+    }
+    @module {
+        src: "media/modules/studio_ui.scm"
+    }
+    navbar "The Bridge" (use: "studio_nav", theme: "dark_space", href: "space://home.space") {
+        nav_link "Bridge" (href: "space://home.space")
+        nav_link "Cinema" (href: "space://internet2.space/cinema.space")
+        nav_link "Stardust" (href: "space://internet2.space/stardust.space")
+        nav_link "Code" (href: "space://internet2.space/code.space")
+        nav_link "IDE" (href: "space://internet2.space/ide-guide.space")
+        nav_link "Webring" (href: "space://internet2.space/webring.space")
+        nav_link "Universe" (href: "media/zen_space_universe.space")
+        nav_link ".scm" (href: "media/zen_scm_showcase.space")
+        nav_link "Pages" (href: "space://spacelist.space")
+        nav_link "Spec" (href: "space://sml.docs/reference.space")
+    }
+    section (use: "gsap_scroll_progress")
+    row (align: "center", gap: "10px") {
+        badge "🎨 SPACEIDE VISUAL STUDIO" (use: "pulse_glow")
+        badge "00:00:00" (use: "moment_clock", format: "HH:mm:ss")
+        button "← Space Code & SQL" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://internet2.space/code.space")
+        button "Next: Webring & Log →" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://internet2.space/webring.space")
+    }
+    banner "LEARN SPACEIDE • BUILT-IN VISUAL WEBSITE EDITOR & LIVE SML STUDIO" (height: 492px, radius: 12px, interval: 4s, src: "media/Spatial_design_drawing_equipment_06705311_2K.jpg", images: "media/Spatial_design_drawing_equipment_06705311_2K.jpg, media/Banner_displaying_graphic_web_re…_41fff6c9.jpg, media/Cosmic_Motion_Studio_banner_plan…_707b5b4c.jpg", dim: 0.32, full_resolution: true, subtitle: "Click '⊞ SpaceIDE' in the Browser Toolbar to Design Websites Visually with Zero Coding Required")
+    grid (columns: 12, gap: 16px) {
+        panel "1. Top Menu Bars & Turning Off the Default Header" (span: 6, wrap: true, snap_vertical: true) {
+            headline: "🚫 Top Menu: OFF  &  🧭 + Top Menu Bar"
+            status: "Place Your Own Navigation Bar Right at the Top of Any Website"
+            p {
+                "In SpaceIDE's top toolbar, click '🚫 Top Menu: OFF' (or '👁 Top Menu: ON') to hide the default page title, 'By' author name, and Light/Dark theme button."
+            }
+            p {
+                "Click '🧭 + Top Menu Bar' (or choose '+ Top Menu' from the 'Insert' dropdown) to insert a responsive <navbar> at the top of your website and automatically turn off the default header."
+            }
+            pre (wrap: true, font: "consolas / menlo") {
+                "space \"My Website\" (hide_title_banner: true) {\n  navbar \"MY BRAND\" (href: \"space://home.space\") {\n    nav_link \"Home\" (href: \"space://home.space\")\n    nav_link \"Cinema\" (href: \"space://internet2.space/cinema.space\")\n  }\n}"
+            }
+        }
+        panel "2. Uncluttered 'Insert' Dropdown & Pinning the Top Strip" (span: 6, wrap: true, snap_vertical: true) {
+            headline: "Insert Menu + Optional Pinned Toolbar Strip"
+            status: "Add Any Component in One Click Without Cluttering Your Workspace"
+            p {
+                "Open the 'Insert' dropdown menu on Row 2 of SpaceIDE to add any element to your page: + Panel, + Top Menu, + Mid Card, + Banner, + Slideshow, + Sticker, + Rollover, + Text, + Heading, + Button, + Badge, + Gallery, or + Deck."
+            }
+            p {
+                "Want all the '+ ...' buttons laid out across the top toolbar? Click '📌 Add Insert to Top as Toolbar Strip' at the bottom of the 'Insert' dropdown!"
+            }
+            pre (wrap: true, font: "consolas / menlo") {
+                "Insert Dropdown Actions:\n• + Panel / + Mid Card / + Top Menu\n• + Banner / + Slideshow (Timed Multi-Image)\n• + Sticker / + Rollover / + Gallery / + Deck\n• 📌 Add Insert to Top as Toolbar Strip"
+            }
+        }
+        panel "3. '🎨 Zen Pictures' (Next to 'New') — Templates, Slideshows & GIFs" (span: 6, wrap: true, snap_vertical: true) {
+            headline: "Visual Picture Design Studio & 5 Starter Websites"
+            status: "Timed Multi-Image Banners • Animated GIFs • Rollover Buttons • 1080p Video"
+            p {
+                "Click '🎨 Zen Pictures' right next to 'New' in SpaceIDE's top bar to open the Visual Picture Design Studio:"
+            }
+            ul {
+                li {
+                    "Starter Templates: Load 5 complete CSS Zen Garden style websites with top navbars and timed slideshow banners."
+                }
+                li {
+                    "Multi-Image Slideshow Banners: Add comma-separated images and a timer (interval: 4s) to crossfade automatically."
+                }
+                li {
+                    "Animated GIFs & Transparent Stickers: Inject frame-accurate animated GIFs and floating PNG stickers."
+                }
+                li {
+                    "Pictorial Rollover Buttons & 1080p Video: Build custom hover-swap image buttons and inline GPU video stages."
+                }
+            }
+        }
+        panel "4. Magnetic Vertical Panel Snapping & Clean Panel Labels" (span: 6, align: center, wrap: true, snap_vertical: true) {
+            headline: "🧲 Snap Row  •  🧲 Snap All  •  Double-Click Inspector"
+            status: "Works Across All Panel Kinds: panel, card, deck, gallery, video & sql_table"
+            p {
+                "When side-by-side panels have different amounts of text or pictures, click '🧲 Snap Row' or '🧲 Snap All' in SpaceIDE to magnetically align their bottom borders so every multi-column row looks crisp and level."
+            }
+            p {
+                "Each panel on the SpaceIDE visual canvas displays only its clean panel type ('panel', 'card', 'gallery', 'deck') on the top grip bar. Double-click any panel to open the floating Element Inspector with full span, alignment, and sizing controls!"
+            }
+            gif "Live Visual Sync in SpaceIDE" (align: center, width: 420px, radius: 8px, src: "media/html-to-space-code-animation.gif")
+        }
+        panel "5. Gallery Picture Size & Locked Aspect Ratios (4:3, 3:4, 16:9, 16:8)" (span: 6, wrap: true, snap_vertical: true) {
+            headline: "Consistent Gallery Grids at Any Viewport Width"
+            status: "Control Picture Width, Height, Fit & Ratio Lock in the Inspector"
+            p {
+                "Select any <gallery> or gallery <item> in SpaceIDE to choose an aspect ratio preset (Free, 3-4 Portrait, 4-3 Standard, 16-9 Widescreen, 16-8 Cinema Banner, 1-1 Square, or 3-2 Photo) and scale picture sizes cleanly."
+            }
+            pre (wrap: true, font: "consolas / menlo") {
+                "gallery \"Observatory\" (columns: 3, span: 12, ratio: 4-3) {\n  item \"Binary Suns\" (ratio: 4-3, pic_width: 360px) {\n    src: \"media/comet-2-suns.jpeg\"\n    caption: \"Locked 4:3 aspect ratio across all screen sizes.\"\n  }\n}"
+            }
+        }
+        panel "6. Main Menu ('☰ Menu'), Hold-Middle Cards & Live SQL Studio" (span: 6, wrap: true, snap_vertical: true) {
+            headline: "File Operations, HTML Recoder & Database Binding"
+            status: "Open • Save • Save As • Sync • Recode HTML • Pop Out IDE • Help"
+            p {
+                "File and power tools live inside the '☰ Menu' button (and '⚙ Page' menu) to keep the top toolbar uncluttered:"
+            }
+            ul {
+                li (align: justify) {
+                    "📂 Open / 💾 Save / 💾 Save As / 🔄 Sync: Edit local .space files with live disk auto-reload."
+                }
+                li {
+                    "⇄ Recode HTML…: Paste or load any legacy HTML file and convert it into clean Space Code."
+                }
+                li {
+                    "🔒 Hold Middle: Lock any card to the center of the page and drag its left/right edges to resize pixel width."
+                }
+                li {
+                    "🗄 SQL: Connect to SQLite, PostgreSQL, or MySQL and insert live declarative <sql_table> views."
+                }
+            }
+            row (gap: 10px, align: center) {
+                link "🛰 Back to Starship Bridge" (href: "space://home.space", variant: button)
+                link "🌐 Explore Spatial Webring →" (href: "space://internet2.space/webring.space", variant: button)
+            }
+        }
+        panel "7. '🤖 AI Builder' — Write Your Body Text Idea & Pick Your Picture Folder" (span: 12, wrap: true) {
+            headline: "AI Website Builder & Interface Controller with Embedded SML v0.9 Coding Guide"
+            status: "Type Your Website Idea • Point to Your Picture Directory • One-Click Editable Startup Webpage"
+            p {
+                "Click '🤖 AI Builder' right next to '🎨 Zen Pictures' in SpaceIDE's top toolbar to open the AI Website Builder & Interface Controller. Just write your website's body text or idea, point to the folder where you placed your pictures (or GIFs, videos, and audio), and click '🚀 Generate Startup Webpage & Control SpaceIDE Now'."
+            }
+            p {
+                "The AI Builder checks its built-in Embedded SML v0.9 Coding Guide, scans your picture directory, turns off the default top header, creates a top <navbar>, builds a timed multi-image slideshow <banner>, pairs your body text sections with your pictures, creates a locked aspect-ratio <gallery>, and magnetically snaps every row on the SpaceIDE canvas so you can immediately customize your new website!"
+            }
+        }
+    }
+}

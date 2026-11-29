@@ -1,0 +1,6 @@
+
+
+
+cargo build --release
+cargo packager --release --config packagerLinux.toml
+

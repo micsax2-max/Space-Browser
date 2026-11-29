@@ -1,0 +1,108 @@
+space "Internet 2 — 1080p Cinema & Stereo Sound Stage" (version: "0.9.0", author: "Michael & Anne Saxon", hide_author: true, hide_theme_icon: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #050811
+        surface: rgba(11, 18, 34, 0.88)
+        accent: #38bdf8
+        border: rgba(56, 189, 248, 0.30)
+        text_primary: #f0f6fc
+        text_muted: #94a3b8
+        font_heading: helvetica
+        font_body: system-ui
+        font_mono: "consolas / menlo"
+        font_display: impact
+        font_size: 14px
+        heading_size: 26px
+        subheading_size: 16px
+    }
+    @ambient {
+        src: "media/galaxy_soundscape.wav"
+        volume: 0.22
+    }
+    @module {
+        src: "media/modules/motion.scm"
+    }
+    @module {
+        src: "media/modules/gsap.scm"
+    }
+    @module {
+        src: "media/modules/moment.scm"
+    }
+    @module {
+        src: "media/modules/pageturn.scm"
+    }
+    @module {
+        src: "media/modules/studio_ui.scm"
+    }
+    navbar "The Bridge" (use: "studio_nav", theme: "dark_space", href: "space://home.space", margin_y: 4px) {
+        nav_link "Bridge" (href: "space://home.space")
+        nav_link "Cinema" (href: "space://internet2.space/cinema.space")
+        nav_link "Stardust" (href: "space://internet2.space/stardust.space")
+        nav_link "Code" (href: "space://internet2.space/code.space")
+        nav_link "IDE" (href: "space://internet2.space/ide-guide.space")
+        nav_link "Webring" (href: "space://internet2.space/webring.space")
+        nav_link "Universe" (href: "media/zen_space_universe.space")
+        nav_link ".scm" (href: "media/zen_scm_showcase.space")
+        nav_link "Pages" (href: "space://spacelist.space")
+        nav_link "Spec" (href: "space://sml.docs/reference.space")
+    }
+    section (use: "gsap_scroll_progress")
+    row (align: "center", gap: "10px") {
+        badge "🎬 GPU CINEMA DECK ONLINE" (use: "pulse_glow")
+        badge "00:00:00" (use: "moment_clock", format: "HH:mm:ss")
+        button "← Bridge Command" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://home.space")
+        button "Next: Stardust Lab →" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://internet2.space/stardust.space")
+    }
+    banner "1080P GPU CINEMA STAGE • MULTI-IMAGE TIMED SLIDESHOW BANNER" (height: 366px, radius: 12px, interval: 4s, src: "media/internet2_hero.jpg", images: "media/internet2_hero.jpg, media/galaxy_disintegrating_1080p.jpg, media/galaxy_pure_1080p.jpg, media/Cosmic_Motion_Studio_banner_plan…_707b5b4c.jpg", dim: 0.30, full_resolution: true, subtitle: "Timed Multi-Image Banner (4s Auto-Advance) • 1080p H.264 + AAC GPU Video • 48kHz Stereo Synth Audio Integration")
+    grid (columns: 12, gap: 16px) {
+        video "Galaxy Rotating & Text Disintegrating (1080p • 24 FPS • Stereo Synth)" (span: 7, src: "media/galaxy_rotating_1080p.mp4", autoplay: true, controls: true, id: cinema, loop: true, muted: false, poster: "media/internet2_hero.jpg", snap_vertical: true) {
+            caption: "Live 1080p H.264 + AAC stream rendered directly onto an egui GPU texture with timeline scrubbing, loop lock, and zero WebView overhead."
+        }
+        panel "Powered by 9 Lines of Space Code" (span: 5, wrap: true, snap_vertical: true) {
+            headline: "Declarative GPU Video"
+            status: "No <video><source> Boilerplate or JS Players"
+            p {
+                "In Space Code, streaming a high-definition video with poster frame, transport HUD, and stereo audio takes one clean block:"
+            }
+            pre (wrap: true, font: "consolas / menlo") {
+                "video \"Galaxy Rotating\" (\n  span: 8,\n  src: \"media/galaxy_rotating_1080p.mp4\",\n  poster: \"media/internet2_hero.jpg\",\n  autoplay: true,\n  loop: true,\n  controls: true\n)"
+            }
+            label "GPU Frame Pipeline Efficiency"
+            meter (high: 0.8, low: 0.3, max: 1.0, min: 0.0, optimum: 0.95, value: "0.96")
+            label "Zero-JS Memory Savings vs. Chromium"
+            progress (max: 100, value: "94")
+            canvas "Live Harmonic Stardust Wave" (height: 76px) {
+                mode: sine_grid
+            }
+        }
+        deck "Cosmic Synth & Stardust Audio Bus" (span: 7, id: audio_bus, snap_vertical: true) {
+            visualizer: spectrum_master
+            track "01. Galaxy Rotating & Stardust Dissolve (Master Stem)" (duration: "00:10", bpm: 96) {
+                src: "media/galaxy_soundscape.wav"
+                notes: "48kHz stereo PCM ambient synthesizer pad & crystalline disintegration sweep"
+            }
+            track "02. Autumn's Approach (Conservatory Reference)" (duration: "04:32", bpm: 108) {
+                src: "audio/autumns_approach.flac"
+                notes: "Dual-sink native Rust rodio engine supporting FLAC, WAV, Ogg & MP3"
+            }
+            track "03. Winter Solstice Choral Stem" (duration: "06:15", bpm: 84) {
+                src: "audio/winter_solstice.flac"
+                notes: "Lossless 4-part choir master bus with zero browser codec latency"
+            }
+        }
+        panel "Dual-Sink Sound Integration (@ambient + <deck>)" (span: 5, wrap: true, snap_vertical: true) {
+            headline: "Ambient Soundscapes & Multi-Track Audio Decks"
+            status: "Native Rust Rodio Audio Engine • FLAC, WAV, Ogg & MP3"
+            p {
+                "SpaceBrowser includes two independent hardware audio buses: a background @ambient soundscape that fades in when a visitor enters your space, and an interactive <deck> spectrum player for multi-track albums."
+            }
+            pre (align: center, wrap: true, font: "consolas / menlo") {
+                "@ambient {\n  src: \"media/galaxy_soundscape.wav\"\n  volume: 0.22\n}\ndeck \"Cosmic Synth Bus\" (span: 7) {\n  visualizer: spectrum_master\n  track \"01. Master Stem\" (duration: \"00:10\", bpm: 96) {\n    src: \"media/galaxy_soundscape.wav\"\n  }\n}"
+            }
+            row (gap: 10px, align: center) {
+                link "🛰 Return to Starship Bridge" (href: "space://home.space", variant: button)
+                link "✨ Open Stardust & GIF Lab →" (href: "space://internet2.space/stardust.space", variant: button)
+            }
+        }
+    }
+}

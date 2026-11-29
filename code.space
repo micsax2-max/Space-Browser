@@ -1,0 +1,182 @@
+space "Internet 2 — Why Space Code, Reactive @state & Live SQLite" (version: "0.9.0", author: "Michael & Anne Saxon", hide_author: true, hide_theme_icon: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #050811
+        surface: rgba(11, 18, 34, 0.88)
+        accent: #38bdf8
+        border: rgba(56, 189, 248, 0.30)
+        text_primary: #f0f6fc
+        text_muted: #94a3b8
+        font_heading: helvetica
+        font_body: system-ui
+        font_mono: "consolas / menlo"
+        font_display: impact
+        font_size: 14px
+        heading_size: 26px
+        subheading_size: 16px
+    }
+    @state {
+        commander: "Commander Saxon"
+        live_font: georgia
+        warp_drive: 92
+    }
+    @ambient {
+        src: "media/galaxy_soundscape.wav"
+        volume: 0.16
+    }
+    @module {
+        src: "media/modules/motion.scm"
+    }
+    @module {
+        src: "media/modules/gsap.scm"
+    }
+    @module {
+        src: "media/modules/moment.scm"
+    }
+    @module {
+        src: "media/modules/pageturn.scm"
+    }
+    @module {
+        src: "media/modules/studio_ui.scm"
+    }
+    navbar "The Bridge" (use: "studio_nav", theme: "dark_space", href: "space://home.space") {
+        nav_link "Bridge" (href: "space://home.space")
+        nav_link "Cinema" (href: "space://internet2.space/cinema.space")
+        nav_link "Stardust" (href: "space://internet2.space/stardust.space")
+        nav_link "Code" (href: "space://internet2.space/code.space")
+        nav_link "IDE" (href: "space://internet2.space/ide-guide.space")
+        nav_link "Webring" (href: "space://internet2.space/webring.space")
+        nav_link "Universe" (href: "media/zen_space_universe.space")
+        nav_link ".scm" (href: "media/zen_scm_showcase.space")
+        nav_link "Pages" (href: "space://spacelist.space")
+        nav_link "Spec" (href: "space://sml.docs/reference.space")
+    }
+    section (use: "gsap_scroll_progress")
+    row (align: "center", gap: "10px") {
+        badge "⚡ ZERO-JS RUNTIME" (use: "pulse_glow")
+        badge "00:00:00" (use: "moment_clock", format: "HH:mm:ss")
+        button "← Stardust Lab" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://internet2.space/stardust.space")
+        button "Next: Learn SpaceIDE →" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://internet2.space/ide-guide.space")
+    }
+    banner "WHY SPACE CODE LEAVES LEGACY HTML BEHIND • REACTIVE @STATE & LIVE SQLITE" (height: 648px, radius: 12px, interval: 4s, src: "media/space-code-on-paper.jpeg", images: "media/space-code-on-paper.jpeg, media/Web_banner_displaying_font_suite_66157c3a.jpg, media/Spatial_design_drawing_equipment_b06568f0.jpg", dim: 0.35, full_resolution: true, subtitle: "Zero Angle-Bracket Clutter • Two-Way Reactive @state • Native 4-Line SQLite Telemetry")
+    grid (columns: 12, gap: 16px) {
+        panel "Zero-JavaScript Reactive @state Control Deck" (span: 6, wrap: true, id: state_deck, snap_vertical: true) {
+            headline: "Two-Way State Binding Built Into the Grammar"
+            status: "Mutate @state Live — Every Output & Font Updates Instantly"
+            form {
+                label "Mission Callsign (bound to @state.commander)"
+                input (name: commander, placeholder: "Enter callsign...", type: text)
+                label "Warp Field Output % (bound to @state.warp_drive)"
+                input (max: 100, min: 0, name: warp_drive, type: range)
+                label "Live Typography Engine Switcher (@state.live_font)"
+                select (name: live_font) {
+                    option "Georgia — Editorial Serif" (value: "georgia")
+                    option "Helvetica — Neo-Grotesque" (value: "helvetica")
+                    option "Impact — Cosmic Display" (value: "impact")
+                    option "Consolas / Menlo — Code Mono" (value: "consolas")
+                    option "Trebuchet — Geometric UI" (value: "trebuchet")
+                    option "Verdana — Crisp Screen Sans" (value: "verdana")
+                }
+            }
+            divider
+            output (label: "Active Callsign", name: commander)
+            output (label: "Warp Field %", name: warp_drive)
+            output (label: "Active Font", name: live_font)
+            p (size: 15.5px, font: "@state.live_font") {
+                "Live Preview: Internet 2 renders 10 cross-platform fonts, GPU video, and reactive state with zero DOM scripts."
+            }
+        }
+        panel "Animated GIF: Legacy HTML → Clean Space Code (.space)" (span: 6, align: center, wrap: true, snap_vertical: true) {
+            headline: "One-Click HTML → SML Recoder Built Into SpaceIDE"
+            status: "Open '☰ Menu → ⇄ Recode HTML…' to Convert Any Web Page"
+            gif "HTML to Space Code Recoding Animation" (align: center, width: 460px, radius: 10px, src: "media/html-to-space-code-animation.gif", full_resolution: true)
+            p {
+                "Watch legacy nested <div> and <script> soup collapse into structured 12-column Space Markup blocks with deterministic GPU layout."
+            }
+        }
+        panel "Why Space Code Leaves Legacy HTML Behind" (span: 6, wrap: true, id: code_compare, snap_vertical: true) {
+            headline: "Architectural Comparison"
+            status: "Deterministic Layout • Human-Readable Source"
+            table {
+                caption "Legacy HTML/CSS/JS Stack vs. Space Markup Language"
+                thead {
+                    tr {
+                        th "Capability"
+                        th "Legacy Web"
+                        th "Space Code (.space)"
+                    }
+                }
+                tbody {
+                    tr {
+                        td {
+                            "Syntax"
+                        }
+                        td {
+                            "Verbose closing tags"
+                        }
+                        td {
+                            "Clean { } blocks"
+                        }
+                    }
+                    tr {
+                        td {
+                            "Grid Layout"
+                        }
+                        td {
+                            "Fragile CSS flexbox/grid"
+                        }
+                        td {
+                            "Native 12-col span: 1..12"
+                        }
+                    }
+                    tr {
+                        td {
+                            "Interactivity"
+                        }
+                        td {
+                            "Heavy JS bundles"
+                        }
+                        td {
+                            "Declarative @state + set:"
+                        }
+                    }
+                    tr {
+                        td {
+                            "Rich Media"
+                        }
+                        td {
+                            "DOM plugins & codecs"
+                        }
+                        td {
+                            "GPU video, GIFs, split & FLAC"
+                        }
+                    }
+                    tr {
+                        td {
+                            "Databases"
+                        }
+                        td {
+                            "REST API + ORM glue"
+                        }
+                        td {
+                            "4-line native sql_table"
+                        }
+                    }
+                }
+            }
+            details (open: false) {
+                summary "Inspect SpaceIDE Visual Two-Way Sync (Click to Expand)"
+                p {
+                    "Click '🎨 SpaceIDE' in the top toolbar to drag cards, stretch column spans from 1 to 12, and watch SpaceIDE rewrite clean .space source code in real time."
+                }
+            }
+        }
+        panel "Native Declarative SQLite Telemetry" (span: 6, wrap: true, id: sql_telemetry, snap_vertical: true) {
+            headline: "Live Database Queries Without Backend Glue"
+            status: "Rendered Directly via the SML sql_table Tag"
+            sql_table "Embedded Studio Catalog (Live SQLite Query)" (driver: sqlite, snap_vertical: true) {
+                query: "SELECT id, name, category, price FROM studio_catalog ORDER BY id LIMIT 5;"
+            }
+        }
+    }
+}

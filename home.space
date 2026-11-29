@@ -1,0 +1,91 @@
+space "Internet 2 — Where Only Space Is The Limit" (version: "0.9.0", author: "Michael & Anne Saxon", hide_author: true, hide_theme_icon: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #050811
+        surface: rgba(11, 18, 34, 0.88)
+        accent: #38bdf8
+        border: rgba(56, 189, 248, 0.30)
+        text_primary: #f0f6fc
+        text_muted: #94a3b8
+        font_heading: helvetica
+        font_body: system-ui
+        font_mono: "consolas / menlo"
+        font_display: impact
+        font_size: 14px
+        heading_size: 26px
+        subheading_size: 16px
+    }
+    @state {
+        bridge_hud: "Starship Bridge Command Deck Ready — Click Any Holographic Screen or Console Zone to Launch a Section Page"
+        commander: "Commander Saxon"
+        hud_color: #38bdf8
+        live_font: georgia
+        q: ""
+        show_bridge_map_areas: false
+        spec_modal: false
+        view_mode: all
+        warp_drive: 92
+    }
+    @ambient {
+        src: "media/galaxy_soundscape.wav"
+        volume: 0.20
+    }
+    @module {
+        src: "media/modules/hotspots.scm"
+    }
+    @module {
+        src: "media/modules/motion.scm"
+    }
+    @module {
+        src: "media/modules/gsap.scm"
+    }
+    @module {
+        src: "media/modules/moment.scm"
+    }
+    @module {
+        src: "media/modules/pageturn.scm"
+    }
+    @module {
+        src: "media/modules/studio_ui.scm"
+    }
+    navbar "The Bridge" (href: "space://home.space", margin_y: 4px, theme: dark_space, use: studio_nav) {
+        nav_link "Bridge" (href: "space://home.space")
+        nav_link "Cinema" (href: "space://internet2.space/cinema.space")
+        nav_link "Stardust" (href: "space://internet2.space/stardust.space")
+        nav_link "Code" (href: "space://internet2.space/code.space")
+        nav_link "IDE" (href: "space://internet2.space/ide-guide.space")
+        nav_link "Webring" (href: "space://internet2.space/webring.space")
+        nav_link "Universe" (href: "media/zen_space_universe.space")
+        nav_link ".scm" (href: "media/zen_scm_showcase.space")
+        nav_link "Pages" (href: "space://spacelist.space")
+        nav_link "Spec" (href: "space://sml.docs/reference.space")
+    }
+    row (gap: 10px, align: center, color: #f8fafc, glow: true, glow_color: #314084) {
+        badge "🛰 BRIDGE ONLINE" (weight: bold, color: rgba(255, 4, 120, 0.65), background: transparent, use: pulse_glow)
+        badge "00:00:00" (format: "HH:mm:ss", use: moment_clock)
+        badge "TODAY" (format: "ddd, MMM DD YYYY", use: moment_date)
+        button "⚡ .scm Zen Showcase →" (height: 24px, radius: 6px, size: 11.5px, color: #f0f6fc, background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, href: "media/zen_scm_showcase.space", border_width: 1)
+        button "🌌 Space Universe Sim →" (height: 24px, radius: 6px, size: 11.5px, color: #f0f6fc, background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, href: "media/zen_space_universe.space", border_width: 1)
+    }
+    row (height: 34px, speed: 56px, use: marquee) {
+        badge "📡 RADAR HOTSPOTS ACTIVE (hotspots.scm)" (color: #8b5cf6, link_color: #2ac9ff, background: transparent)
+        badge "📖 60 FPS BOOK PAGE-TURN (pageturn.scm)" (color: #04aa6d, background: rgba(9, 11, 16, 0.07))
+        badge "⚡ FRAMER + GSAP GPU MOTION" (color: #f59e0b, background: rgba(9, 11, 16, 0.07))
+        badge "🕒 LIVE BRIDGE CHRONOMETER (moment.scm)" (color: rgba(11, 255, 186, 0.60), link_color: rgba(8, 165, 225, 0.07), background: rgba(9, 11, 16, 0.60))
+        badge "🗄 NATIVE SQLITE ENGINE" (color: #ffff14, background: rgba(9, 11, 16, 0.07))
+    }
+    grid (columns: 12, gap: 16px) {
+        image_map "Interactive Starship Bridge Command Deck — Futuristic Shaped .scm Mapped HUD" (span: 12, radius: 12px, src: "media/Looping_cockpit_lights_and_displays_71c54de5_1080p.mp4", full_resolution: true, id: starship_bridge, overlay_state: show_bridge_map_areas, poster: "media/Interactive-maped-image.jpg", show_overlays: true, state_key: bridge_hud) {
+            headline: "INTERNET 2 — WHERE ONLY SPACE IS THE LIMIT • Click Any Panel that Lights Up to Navigate"
+            status: "Powered by modules/hotspots.scm + pageturn.scm — Exact Geometric Hit-Testing with 60 FPS Page-Turn Transitions"
+            hotspot "🎵 Cosmic Synth & Stardust Audio Bus" (width: 19%, height: 14%, color: #38bdf8, href: "space://internet2.space/cinema.space", badge: "AUDIO BUS", action: play_master_stem, description: "Engage 48kHz Stereo Synth Stem & Open 1080p Cinema & Audio Stage", points: "6.5,4.3 25.3,9.7 25.2,19.8 6.5,16.1", use: hs_polygon, x: 6%, y: 4%)
+            hotspot "⚡ Why Space Code Leaves HTML Behind" (width: 19%, height: 24%, color: #f59e0b, href: "space://internet2.space/code.space", badge: "SML vs HTML", description: "Open Space Code vs. HTML Comparison, Animated GIF Recoder & Reactive @state Page", points: "6.5,18.1 21.0,20.3 24.9,21.3 24.8,42.3 8.9,40.9 6.6,40.7", set: "view_mode=all", use: hs_polygon, x: 6%, y: 19%)
+            hotspot "🎛 Zero-JS Reactive @state HUD" (width: 15%, height: 17%, color: #22d3ee, href: "space://internet2.space/code.space", badge: "@STATE HUD", description: "Set Callsign to 'Captain Saxon (Bridge Override)' & Open @state Control Deck Page", points: "26.3,9.7 41.0,13.4 40.6,27.0 25.9,25.7", set: "view_mode=all;commander=Captain Saxon (Bridge Override)", use: hs_polygon, x: 26%, y: 9%)
+            hotspot "🗄 Native SQLite Telemetry (sql_table)" (width: 15%, height: 17%, color: #34d399, href: "space://internet2.space/code.space", badge: "SQLITE LIVE", description: "Open Live Embedded SQLite Studio Catalog & Space Code Architecture Page", points: "25.9,26.9 40.0,28.8 39.4,43.4 25.5,42.4", set: "view_mode=all", use: hs_polygon, x: 26%, y: 27%)
+            hotspot "🌌 1080p Cinema & Stardust Split-Lab" (width: 18.7%, height: 30.6%, color: rgba(203, 213, 225, 0.20), href: "space://internet2.space/cinema.space", badge: "GPU CINEMA", description: "Launch 1080p Rotating Galaxy Video Stage, Timed Slideshow Banner & Stereo Synth Deck", set: "view_mode=all", use: hs_radar, x: 41.7%, y: 10.3%)
+            hotspot "🚀 Warp Field Dials & Reactive @state Grammar" (width: 28%, height: 31%, color: #fb923c, href: "space://internet2.space/stardust.space", badge: "WARP 98%", description: "Boost @state.warp_drive to 98% & Switch Live Typography Engine to Impact", points: "66.1,12.8 93.0,5.0 93.5,32.7 66.4,35.8", set: "view_mode=all;warp_drive=98;live_font=impact", use: hs_polygon, x: 65%, y: 5%)
+            hotspot "🔭 Deep Space Observatory — Cosmic Plates" (width: 31%, height: 22%, color: #38bdf8, href: "space://internet2.space/stardust.space", badge: OBSERVATORY, description: "Open Stardust Split-Lab, Animated GIF Showcase & 4:3 Cosmic Observatory Gallery", points: "11.1,60.4 40.3,59.5 41.3,76.2 11.1,80.2", set: "view_mode=all", use: hs_polygon, x: 10%, y: 58%)
+            hotspot "🎨 Learn SpaceIDE & Spatial Webring" (width: 31%, height: 22%, color: #c084fc, href: "space://internet2.space/ide-guide.space", badge: "WEBRING & LOG", description: "Open Built-In SpaceIDE Website Builder Tutorial & Spatial Webring Portal", points: "59.4,60.9 89.4,60.7 87.8,80.5 58.4,75.4", set: "view_mode=all", use: hs_polygon, x: 58%, y: 59%)
+        }
+    }
+}

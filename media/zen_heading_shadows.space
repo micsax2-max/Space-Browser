@@ -1,0 +1,63 @@
+space "Zen Typography — Selective Heading Shadows (.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: dark
+        background: #070b14
+        surface: #111827
+        border: rgba(56, 189, 248, 0.25)
+        text_primary: #f8fafc
+        text_muted: #94a3b8
+        accent: #38bdf8
+        link_color: #38bdf8
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/heading_shadow.scm"
+    }
+
+    @module {
+        src: "modules/colorful.scm"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    web_stage (max_width: "1080") {
+        row (align: "center", gap: "12px") {
+            badge "🌫 HEADING_SHADOW.SCM — SELECTIVE SHADOWS"
+            button "← All .scm Zen Demos" (use: "studio_switch", theme: "dark_space", href: "zen_scm_showcase.space")
+        }
+
+        panel (padding: "34px", align: "center") {
+            h1 "Interactive Mouse-Light Heading Shadow" (use: "heading_shadow_mouse", size: "38px", align: "center")
+            p "Move your cursor around the page — this heading's drop shadow dynamically shifts opposite your pointer at 60 FPS (zero JavaScript)." (align: "center")
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card (span: "6", padding: "24px") {
+                h2 "Static Drop Shadow Heading" (use: "heading_shadow", size: "28px")
+                p "Opt-in via use: \"heading_shadow\" (2px 4px 6px). Override with offset_x, offset_y, blur, or shadow_color on any individual heading."
+            }
+            card (span: "6", padding: "24px") {
+                h2 "Plain Heading (No Shadow)" (size: "28px")
+                p "Because modules/heading_shadow.scm is selective, headings without a use: preset stay completely crisp and untouched."
+            }
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card (span: "6", padding: "24px") {
+                h2 "3D Layered Extrusion" (use: "heading_shadow_3d", size: "30px")
+                p "Stacks 6 progressive offset shadow slices synced to your theme's accent palette — drag the color picker below to recolor it live!"
+            }
+            card (span: "6", padding: "24px") {
+                h2 "Theme-Synced Neon Glow" (use: "heading_shadow_neon", size: "30px")
+                p "Radiates a soft multi-ring neon halo automatically synced to @theme.accent via use: \"heading_shadow_neon\"."
+            }
+        }
+
+        card "Live Shadow Palette Sync (Drag to Recolor 3D & Neon Headings!)" (use: "theme_accent_picker")
+    }
+}

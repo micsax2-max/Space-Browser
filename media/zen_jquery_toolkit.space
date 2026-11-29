@@ -1,0 +1,109 @@
+space "Zen Developer Toolkit — jQuery Utilities (.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: dark
+        background: #0b1116
+        surface: #121b22
+        border: rgba(16, 185, 129, 0.24)
+        text_primary: #ecfdf5
+        text_muted: #94a3b8
+        accent: #10b981
+        link_color: #34d399
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/jquery.scm"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    @module {
+        src: "modules/moment.scm"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    @state {
+        jq_details_open: "true"
+        jq_fade_open: "true"
+        jq_filter: "all"
+    }
+
+    web_stage (max_width: "1100") {
+        row (align: "center", gap: "12px") {
+            badge "🔵 JQUERY.JS .SCM UTILITIES" (use: "pulse_glow")
+            button "← All .scm Zen Demos" (use: "studio_switch", theme: "dark_space", href: "zen_scm_showcase.space")
+            button "GSAP Motion Demo →" (use: "studio_switch", theme: "dark_space", href: "zen_gsap_motion.space")
+        }
+
+        panel (padding: "32px", align: "center", use: "scroll_reveal") {
+            h1 "Zen Developer Toolkit: Everyday jQuery Without jQuery" (align: "center")
+            p "Click-to-copy snippets, slideToggle & fadeToggle sections, live category filtering, and smooth Back-to-Top — powered by modules/jquery.scm and native @state." (align: "center")
+        }
+
+        h2 "📋 One-Click Clipboard Copy (jq_copy_text)" (use: "slide_left")
+
+        grid (columns: "12", gap: "18px") {
+            card "Import GSAP Module" (span: "4", padding: "18px", use: "jq_copy_text", copy: "@module { src: \"modules/gsap.scm\" }") {
+                "@module { src: \"modules/gsap.scm\" }"
+            }
+            card "Import Bootstrap Module" (span: "4", padding: "18px", use: "jq_copy_text", copy: "@module { src: \"modules/bootstrap.scm\" }") {
+                "@module { src: \"modules/bootstrap.scm\" }"
+            }
+            card "Import Moment.js Module" (span: "4", padding: "18px", use: "jq_copy_text", copy: "@module { src: \"modules/moment.scm\" }") {
+                "@module { src: \"modules/moment.scm\" }"
+            }
+        }
+
+        panel "🔀 jQuery slideToggle & fadeToggle Replacements" (padding: "24px", use: "scroll_reveal") {
+            row (gap: "12px") {
+                button "↕ Toggle Slide Panel" (action: "toggle(jq_details_open)")
+                button "◐ Toggle Fade Note" (action: "toggle(jq_fade_open)")
+            }
+
+            card "Slide-Toggle Panel (jq_slide_toggle)" (padding: "18px", visible_if: "jq_details_open == true", use: "jq_slide_toggle") {
+                p "Clicking 'Toggle Slide Panel' flips jq_details_open in @state and smoothly slides this card into view without a single line of jQuery."
+            }
+
+            card "Fade-Toggle Note (jq_fade_toggle)" (padding: "18px", visible_if: "jq_fade_open == true", use: "jq_fade_toggle") {
+                p "Smooth opacity fade-in whenever toggled open — clean, readable, and inspectable in SpaceIDE."
+            }
+        }
+
+        panel "🔎 Live Category Filter (jQuery .filter() Replacement)" (padding: "24px", use: "scroll_reveal") {
+            row (gap: "10px") {
+                button "All Plugins" (action: "set(jq_filter, \"all\")")
+                button "Animation" (action: "set(jq_filter, \"animation\")")
+                button "UI Widgets" (action: "set(jq_filter, \"ui\")")
+                button "Time & Utils" (action: "set(jq_filter, \"utils\")")
+            }
+
+            grid (columns: "12", gap: "16px") {
+                card "⚡ modules/motion.scm" (span: "6", padding: "16px", visible_if: "jq_filter == all || jq_filter == animation", use: "jq_fade_toggle") {
+                    "Framer Motion scroll-reveal, count-up KPIs, marquee tickers, pulse glow & typewriter."
+                }
+                card "🟢 modules/gsap.scm" (span: "6", padding: "16px", visible_if: "jq_filter == all || jq_filter == animation", use: "jq_fade_toggle") {
+                    "GSAP bounce/elastic/back easings, float loops, scroll parallax, shimmer & progress bar."
+                }
+                card "🟣 modules/bootstrap.scm" (span: "6", padding: "16px", visible_if: "jq_filter == all || jq_filter == ui", use: "jq_fade_toggle") {
+                    "Interactive Accordions, Tab Groups, Dismissible Toasts & Toggleable Modals."
+                }
+                card "🕒 modules/moment.scm + jquery.scm" (span: "6", padding: "16px", visible_if: "jq_filter == all || jq_filter == utils", use: "jq_fade_toggle") {
+                    "Live digital clocks, launch countdowns, fromNow badges, click-to-copy & back-to-top."
+                }
+            }
+        }
+
+        row (align: "center", gap: "14px") {
+            badge "UTC" (use: "moment_clock", format: "HH:mm:ss")
+            button "↑ Back to Top" (use: "jq_back_to_top")
+            button "All .scm Zen Demos →" (href: "zen_scm_showcase.space")
+        }
+    }
+}

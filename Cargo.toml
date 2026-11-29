@@ -1,0 +1,45 @@
+[package]
+name = "space_browser"
+version = "0.9.0"
+edition = "2021"
+default-run = "space_browser"
+
+[lib]
+name = "space_browser"
+path = "src/lib.rs"
+
+[[bin]]
+name = "space_browser"
+path = "src/main.rs"
+
+[[bin]]
+name = "space-ide"
+path = "src/bin/space_ide.rs"
+
+[[bin]]
+name = "space-directory"
+path = "src/bin/space_directory.rs"
+
+[[bin]]
+name = "space_universe"
+path = "../space_universe/src/main.rs"
+
+[dependencies]
+arboard = "3"
+base64 = "0.22"
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+eframe = "0.29"
+egui = "0.29"
+image = "0.25"
+rand = "0.8"
+rfd = "0.15"
+rodio = "0.19"
+space_mesh = { path = "../space_mesh" }
+space_universe = { path = "../space_universe" }
+ureq = "2.10"
+url = "2"
+webbrowser = "1"
+wry = "0.47"
+
+[workspace]
+members = ["ui_studio_builder"]

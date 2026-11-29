@@ -1,0 +1,84 @@
+space "SpaceIDE .scm Zen Demo Gallery" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: dark
+        background: #070b14
+        surface: #111827
+        border: rgba(99, 102, 241, 0.25)
+        text_primary: #f8fafc
+        text_muted: #94a3b8
+        accent: #6366f1
+        link_color: #818cf8
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    @module {
+        src: "modules/gsap.scm"
+    }
+
+    @module {
+        src: "modules/moment.scm"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    web_stage (max_width: "1120") {
+        panel (padding: "36px", align: "center", use: "scroll_reveal") {
+            badge "📦 SPACE CODE MODULES (.SCM) SHOWCASE" (use: "pulse_glow")
+            h1 "Zen .scm Demo Gallery — Modern Web Plugins in Native Rust" (align: "center")
+            p "Explore live, zero-JavaScript .space webpages powered by Framer Motion, GSAP, Bootstrap.js, Moment.js, and jQuery .scm modules." (align: "center")
+            row (align: "center", gap: "12px") {
+                badge "LIVE UTC" (use: "moment_clock", format: "HH:mm:ss")
+                badge "TODAY" (use: "moment_date", format: "ddd, MMM DD YYYY")
+            }
+        }
+
+        row (use: "marquee", speed: "54px", height: "40px") {
+            badge "⚡ modules/motion.scm"
+            badge "🟢 modules/gsap.scm"
+            badge "🟣 modules/bootstrap.scm"
+            badge "🕒 modules/moment.scm"
+            badge "🔵 modules/jquery.scm"
+            badge "✨ modules/ui_fx.scm"
+            badge "🦀 100% NATIVE RUST"
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card "🟢 Zen Motion Studio (GSAP + Framer)" (span: "6", padding: "24px", use: "gsap_bounce") {
+                p "Scroll progress bar, typewriter hero, floating badge, marquee ticker, count-up KPIs, bounce/elastic/back easings, parallax & shimmer."
+                button "Open GSAP & Motion Demo →" (use: "studio_switch", theme: "dark_space", href: "zen_gsap_motion.space")
+            }
+            card "🟣 Zen Interactive UI Kit (Bootstrap.js)" (span: "6", padding: "24px", use: "gsap_bounce", delay: "100ms") {
+                p "Dismissible toast banner, interactive tab switcher, collapsible accordion FAQ, toggleable modal dialog & hover cards."
+                button "Open Bootstrap.js UI Demo →" (use: "studio_switch", theme: "dark_space", href: "zen_bootstrap_ui.space")
+            }
+            card "🕒 Zen Temporal Telemetry (Moment.js)" (span: "6", padding: "24px", use: "gsap_stagger", delay: "150ms") {
+                p "Live UTC digital clock, formatted date, ticking 2027 launch countdown timer, relative fromNow activity feed & KPI counters."
+                button "Open Moment.js Telemetry Demo →" (use: "studio_switch", theme: "dark_space", href: "zen_moment_dashboard.space")
+            }
+            card "🔵 Zen Developer Toolkit (jQuery.js)" (span: "6", padding: "24px", use: "gsap_stagger", delay: "220ms") {
+                p "One-click clipboard copy snippets, slideToggle & fadeToggle sections, live category filter bar & smooth Back-to-Top."
+                button "Open jQuery Toolkit Demo →" (use: "studio_switch", theme: "dark_space", href: "zen_jquery_toolkit.space")
+            }
+        }
+
+        panel "Bonus Showcases" (padding: "22px", use: "scroll_reveal") {
+            row (gap: "12px") {
+                button "🌌 Space Universe N-Body Web App" (use: "studio_switch", theme: "dark_space", href: "zen_space_universe.space")
+                button "🎛 Music-Plugin Console UI" (use: "studio_switch", theme: "dark_space", href: "zen_studio_console.space")
+                button "🌫 Selective Heading Shadows" (use: "studio_switch", theme: "dark_space", href: "zen_heading_shadows.space")
+                button "🎨 Vanilla Colorful Studio" (use: "studio_switch", theme: "dark_space", href: "zen_colorful_picker.space")
+                button "📖 Book Page-Turn Storybook" (use: "studio_switch", theme: "dark_space", href: "zen_pageturn_book.space")
+                button "💎 Crypgo Fintech Landing" (use: "studio_switch", theme: "dark_space", href: "crypgo_showcase.space")
+                button "🌿 129+ Zen Garden Designs" (use: "studio_switch", theme: "dark_space", href: "zengarden_all_index.space")
+            }
+        }
+    }
+}
