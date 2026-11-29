@@ -1,0 +1,148 @@
+space "SpaceIDE Showcase — Page 6 (#113–#130) Recoded .scm Gallery" (version: "1.0.0", author: "SpaceIDE Showcase", hide_author: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #070b14
+        surface: #111827
+        accent: #38bdf8
+        link_color: #38bdf8
+        text_primary: #f1f5f9
+        text_muted: #94a3b8
+        border: rgba(56, 189, 248, 0.28)
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "../modules/studio_ui.scm"
+    }
+    @module {
+        src: "../modules/motion.scm"
+    }
+    @module {
+        src: "../modules/pageturn.scm"
+    }
+
+    navbar "Page 6 Gallery" (use: "studio_nav", theme: "dark_space", href: "zen_pg6_index.space") {
+        nav_link "Page 6" (href: "zen_pg6_index.space")
+        nav_link "All Zen" (href: "../zengarden_all_index.space")
+        nav_link ".scm Demos" (href: "../zen_scm_showcase.space")
+        nav_link "Bridge" (href: "space://home.space")
+    }
+
+    web_stage (max_width: "1060") {
+        panel "Recoded Page 6 Designs (#113–#130) — Enhanced with .scm Motion, Page-Turn & Clean Links" (padding: "24px") {
+            p "All 18 designs below have been recoded for readable typography, fixed dark/light contrast, clean local sibling links, GSAP scroll progress bars, Framer scroll-reveal sections, and 60 FPS book page-turn navigation."
+            grid (columns: "12", gap: "14px") {
+                card "#113 — Neon Matrix" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #113 →" (href: "zen_113.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/113/")
+                    }
+                }
+                card "#114 — Botanical Sage" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #114 →" (href: "zen_114.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/114/")
+                    }
+                }
+                card "#115 — Obsidian Noir" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #115 →" (href: "zen_115.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/115/")
+                    }
+                }
+                card "#116 — Minimal Paper" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #116 →" (href: "zen_116.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/116/")
+                    }
+                }
+                card "#117 — Olive Parchment" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #117 →" (href: "zen_117.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/117/")
+                    }
+                }
+                card "#118 — Spring Leaf" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #118 →" (href: "zen_118.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/118/")
+                    }
+                }
+                card "#119 — Sky Azure" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #119 →" (href: "zen_119.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/119/")
+                    }
+                }
+                card "#120 — Crimson Velvet" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #120 →" (href: "zen_120.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/120/")
+                    }
+                }
+                card "#121 — Steel Harbor" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #121 →" (href: "zen_121.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/121/")
+                    }
+                }
+                card "#122 — Classic Editorial" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #122 →" (href: "zen_122.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/122/")
+                    }
+                }
+                card "#123 — Espresso Wood" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #123 →" (href: "zen_123.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/123/")
+                    }
+                }
+                card "#124 — Warm Ivory" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #124 →" (href: "zen_124.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/124/")
+                    }
+                }
+                card "#125 — Silver Studio" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #125 →" (href: "zen_125.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/125/")
+                    }
+                }
+                card "#126 — Sage Canvas" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #126 →" (href: "zen_126.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/126/")
+                    }
+                }
+                card "#127 — Cerulean Breeze" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #127 →" (href: "zen_127.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/127/")
+                    }
+                }
+                card "#128 — Slate Mono" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #128 →" (href: "zen_128.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/128/")
+                    }
+                }
+                card "#129 — Clean White" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #129 →" (href: "zen_129.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/129/")
+                    }
+                }
+                card "#130 — Warm Sandstone" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #130 →" (href: "zen_130.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/130/")
+                    }
+                }
+            }
+        }
+    }
+}
