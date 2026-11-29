@@ -3,6 +3,7 @@
 Welcome to **Space Browser v1.0.0** — a fast, native Rust browser and visual web-creation suite built for **SML (`.space`)** documents, zero-JavaScript interactive modules (`.scm`), decentralized mesh networking, and modern web compatibility.
 
 ---
+![SpaceBrowser Screen Shot](SpaceBrowser.png)
 
 ## ✨ What's New & Highlights
 
@@ -25,6 +26,8 @@ Bring rich interactivity, animations, and native apps to `.space` pages without 
 - **Over 130+ Reworked CSS Zen Garden & `.scm` Demo Sites**: Bundled under `media/` with fitted `web_stage` layouts and an upgraded HTML-to-`.space` converter.
 
 ---
+
+![SpaceIDE Screen Shot](SpaceIDE.png)
 
 ### ⊞ SpaceIDE — Visual + Live Code Studio
 Build, restyle, or convert websites visually with real-time SML source synchronization:
