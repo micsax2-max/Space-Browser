@@ -74,6 +74,8 @@ Included both as an embedded `.scm` module (`universe.scm`) and as a standalone 
 
 ## 💻 Downloads & Installation
 
+Download the latest version from the [Releases page](https://github.com).
+
 - **macOS (Apple Silicon)**: `Space Browser_1.0.0_aarch64.dmg` / `.app`
 - **macOS (Intel)**: `Space Browser_1.0.0_x64.dmg` / `.app`
 - **Linux (Debian / Ubuntu / Linux Mint)**: `space_browser_1.0.0_amd64.deb` & `.AppImage`
