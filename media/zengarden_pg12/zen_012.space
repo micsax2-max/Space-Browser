@@ -1,0 +1,251 @@
+space "SpaceIDE Showcase: Building Sites from Unified HTML, CSS, and JS" (version: "0.9.0", author: "SpaceIDE", hide_title_banner: true) {
+
+    @theme {
+        mode: light
+        background: #ffffff
+        surface: #ffffff
+        border: rgba(25, 25, 25, 0.11)
+        text_muted: #57606a
+        text_primary: #1e293b
+        accent: #1a73e8
+        link_color: #1a73e8
+        bg_image: "https://csszengarden.com/012/to_pageback.gif"
+        bg_mode: "repeat"
+        page_margin: "0px"
+        font_heading: "arial"
+        font_body: "arial"
+        font_mono: "consolas"
+        font_size: "13.5"
+    }
+
+    @meta {
+        layout: "web"
+        base: "https://csszengarden.com/012/"
+        viewport: "width=device-width, initial-scale=1.0"
+        author: "SpaceIDE"
+        description: "A fresh look at how fast and smooth site building feels when you write inside SpaceIDE."
+        robots: "all"
+    }
+
+    @module {
+        src: "../modules/motion.scm"
+    }
+    @module {
+        src: "../modules/gsap.scm"
+    }
+    @module {
+        src: "../modules/pageturn.scm"
+    }
+    @module {
+        src: "../modules/jquery.scm"
+    }
+
+    web_stage (max_width: "760", align: "center") {
+        section (use: "gsap_scroll_progress")
+        row (align: "center", gap: "8px") {
+            badge "Page 12 • #012"
+            button "← Prev (#011)" (href: "zen_011.space", use: "page_turn_prev", height: "24px", size: "11.5px")
+            button "🌿 Page 12 Index" (href: "zen_pg12_index.space", height: "24px", size: "11.5px")
+            button "Next (#013) →" (href: "zen_013.space", use: "page_turn_next", height: "24px", size: "11.5px")
+            button "🛰 Bridge" (href: "space://home.space", height: "24px", size: "11.5px")
+        }
+        grid (columns: "12", gap: "16", max_width: "760px", lock_middle: "true", position: "center", background: "#404040", bg_image: "https://csszengarden.com/012/bandwidthkiller.jpg", bg_mode: "bottom-center") {
+            aside (span: "3", radius: "0", role: "complementary", color: "#ffffff", bg_image: "https://csszengarden.com/012/ani2.gif", bg_mode: "top-left") {
+                container (color: "#ffffff") {
+                    card (color: "#999999", size: "14.4", position: "relative", margin_y: "60", radius: "0", border_width: "1.0", border_color: "#000000", id: "design-selection", bg_image: "https://csszengarden.com/012/to_leftcol_02.jpg", bg_mode: "repeat-y") {
+                        image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "200", height: "23")
+                        ul (align: "center", list_style: "none", color: "#ffffff") {
+                            li (color: "#ffffff") {
+                                link "Mid Century Modern" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_013.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "Andrew Lohman" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://andrewlohman.com/", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                            li (color: "#ffffff") {
+                                link "Garments" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_014.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "Dan Mall" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://web.archive.org/web/20160531100638/http://danielmall.com/", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                            li (color: "#ffffff") {
+                                link "Steel" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_015.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "Steffen Knoeller" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://steffen-knoeller.de", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                            li (color: "#ffffff") {
+                                link "Apothecary" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_016.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "Trent Walton" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://trentwalton.com", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                            li (color: "#ffffff") {
+                                link "Screen Filler" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_017.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "Elliot Jay Stocks" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://elliotjaystocks.com/", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                            li (color: "#ffffff") {
+                                link "Fountain Kiss" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_018.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "Jeremy Carlson" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://jeremycarlson.com", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                            li (color: "#ffffff") {
+                                link "A Robot Named Jimmy" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_019.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "meltmedia" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://meltmedia.com/", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                            li (color: "#ffffff") {
+                                link "Verde Moderna" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_020.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                                "by"
+                                link "Dave Shea" (color: "#ffcc00", align: "center", size: "16.0", underline: "false", transform: "capitalize", hover_color: "#cccccc", href: "https://daveshea.com/", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            }
+                        }
+                    }
+                    card (size: "14.4", position: "relative", margin_y: "60", radius: "0", border_width: "1.0", border_color: "#000000", id: "design-archives", color: "#ffffff", bg_image: "https://csszengarden.com/012/to_leftcol_02.jpg", bg_mode: "top-left") {
+                        image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "200", height: "23")
+                        row (gap: "16", align: "left") {
+                            link "Next Designs ›" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "https://csszengarden.com/012/page1", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                            link "View All Designs" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "uppercase", hover_color: "#ebebeb", padding: "28", href: "zen_pg12_index.space", bg_image: "https://csszengarden.com/012/ani1.gif", bg_mode: "top-left")
+                        }
+                    }
+                    card (align: "left", size: "14.4", position: "relative", margin_y: "60", radius: "0", border_width: "1.0", border_color: "#000000", id: "zen-resources", color: "#ffffff", bg_image: "https://csszengarden.com/012/to_leftcol_02.jpg", bg_mode: "top-left") {
+                        image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "200", height: "23")
+                        ul (align: "left", padding: "15", list_style: "none", color: "#ffffff") {
+                            li (color: "#ffffff") {
+                                link "View This Design's Source" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "capitalize", hover_color: "#ebebeb", href: "https://csszengarden.com/012/012.css", bg_image: "https://csszengarden.com/012/none", bg_mode: "repeat")
+                            }
+                            li (color: "#ffffff") {
+                                link "SpaceIDE Resources" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "capitalize", hover_color: "#ebebeb", href: "../zen_scm_showcase.space", bg_image: "https://csszengarden.com/012/none", bg_mode: "repeat")
+                            }
+                            li (color: "#ffffff") {
+                                link "FAQ" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "capitalize", hover_color: "#ebebeb", href: "../zen_bootstrap_ui.space", bg_image: "https://csszengarden.com/012/none", bg_mode: "repeat")
+                            }
+                            li (color: "#ffffff") {
+                                link "Submit a Design" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "capitalize", hover_color: "#ebebeb", href: "space://home.space", bg_image: "https://csszengarden.com/012/none", bg_mode: "repeat")
+                            }
+                            li (color: "#ffffff") {
+                                link "Translations" (color: "#bbbbbb", align: "left", size: "17.6", weight: "bold", underline: "false", transform: "capitalize", hover_color: "#ebebeb", href: "zen_pg12_index.space", bg_image: "https://csszengarden.com/012/none", bg_mode: "repeat")
+                            }
+                        }
+                    }
+                }
+            }
+            section (span: "9", id: "zen-intro", color: "#ffffff") {
+                header (position: "relative", role: "banner", color: "#ffffff") {
+                    image (src: "https://csszengarden.com/012/to_header_01.jpg", height: "186")
+                    image (src: "https://csszengarden.com/012/to_beauty.gif", width: "261", height: "17")
+                }
+                card (radius: "0", border_width: "0", border_color: "transparent", id: "zen-summary", role: "article", color: "#ffffff", bg_image: "https://csszengarden.com/012/to_sumarytop_02.jpg", bg_mode: "top-left") {
+                    p (font: "trebuchet", color: "#ffae00", size: "17.6", weight: "bold", padding: "10", margin_y: "20", border_width: "1.0", border_color: "#23282c", align: "left") {
+                        "A fresh look at how fast and smooth site building feels when you write inside SpaceIDE. Pick any demo from the list to inspect how a single project unifies separate HTML, CSS, and JavaScript files."
+                    }
+                    p (font: "trebuchet", color: "#999999", align: "center", size: "17.6", margin_y: "10") {
+                        "Download the example"
+                        link "starter bundle" (color: "#cccccc", underline: "false", href: "https://csszengarden.com/examples/index")
+                        "and"
+                        link "source bundle" (color: "#cccccc", underline: "false", href: "https://csszengarden.com/examples/style.css")
+                    }
+                }
+                card (background: "#60676f", align: "center", position: "relative", margin_y: "30", radius: "0", border_width: "2.0", border_color: "#000000", id: "zen-preamble", role: "article", color: "#ffffff", max_width: "510px", bg_image: "https://csszengarden.com/012/zen-image.jpg", bg_mode: "repeat") {
+                    image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "400", height: "23")
+                    p (font: "trebuchet", color: "#f2f2f2", align: "left", size: "19.2", weight: "bold") {
+                        "Littering an older workflow were scattered tabs, manual build steps, broken file paths, and clunky browser reloads."
+                    }
+                    p (font: "trebuchet", color: "#f2f2f2", align: "left", size: "19.2", weight: "bold") {
+                        "We can leave that friction behind. Fast, modern site creation has arrived thanks to workspaces like SpaceIDE that keep markup, styling, and scripts cleanly organized in one place."
+                    }
+                    p (font: "trebuchet", color: "#f2f2f2", align: "left", size: "19.2", weight: "bold") {
+                        "SpaceIDE invites you to step in and see how effortless building can be. Work with clarity. Combine separate HTML, CSS, and JavaScript files without wrestling with bloated tooling. Turn an idea into a live page without breaking stride."
+                    }
+                }
+            }
+            div (span: "12", position: "relative", id: "zen-supporting", role: "main", color: "#ffffff", align: "left") {
+                card (background: "#61605f", position: "relative", margin_y: "40", radius: "0", border_width: "1.0", border_color: "#000000", id: "zen-explanation", role: "article", color: "#ffffff", max_width: "510px", use: "scroll_reveal") {
+                    image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "400", height: "23")
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "There is always room to show how clean a multi-file setup can be. This showcase highlights how straightforward it is to unite three separate files—HTML for structure, CSS for layout, and JavaScript for behavior—inside SpaceIDE. Select a demo from the list to see how each one wires those pieces together. The core idea stays clear: three focused files working as one without tangled spaghetti code."
+                    }
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "SpaceIDE lets you keep structure, visual rules, and interactive logic cleanly separated while still combining them seamlessly in your workspace. Instead of fighting complex pipelines, creators can focus on shaping clear interfaces and responsive interactions. Builders and designers alike gain speed when every file has a clear job and stays right where you expect it."
+                    }
+                }
+                card (background: "#61605f", position: "relative", margin_y: "40", radius: "0", border_width: "1.0", border_color: "#000000", id: "zen-participation", role: "article", color: "#ffffff", max_width: "510px", use: "scroll_reveal") {
+                    image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "400", height: "23")
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "Practical, hands-on building is what this showcase is all about. Editing a multi-file project takes a bit of practice, yet the starter examples are clear enough that newcomers can jump right in and experiment. Check the"
+                        abbr (title: "Unified HTML, CSS & JS in SpaceIDE", color: "#ffffff") {
+                            "HTML, CSS & JS"
+                        }
+                        abbr (title: "Unified HTML, CSS & JS in SpaceIDE", color: "#ffffff") {
+                            "HTML, CSS & JS"
+                        }
+                        link "SpaceIDE Starter Guide" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "../zen_scm_showcase.space")
+                        "for extra guides and notes on working with"
+                        abbr (title: "Unified HTML, CSS & JS in SpaceIDE", color: "#ffffff") {
+                            "HTML, CSS & JS"
+                        }
+                        "."
+                    }
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "You can shape the layout, styles, and scripts however you like while keeping the demo structure intact. It might feel new if you usually build everything inline or juggle separate tools, so use the sample files to get your bearings and test ideas quickly."
+                    }
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "Grab the sample"
+                        link "starter bundle" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://csszengarden.com/examples/index")
+                        "and"
+                        link "HTML, CSS & JS" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://csszengarden.com/examples/style.css")
+                        "to tinker with locally. Once your page is ready (and please, hold off on half-baked drafts) host your"
+                        abbr (title: "Unified HTML, CSS & JS in SpaceIDE", color: "#ffffff") {
+                            "HTML, CSS & JS"
+                        }
+                        "files somewhere you control."
+                        link "Send us a link" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "space://home.space")
+                        "to a bundle of your files and assets, and if selected we will pull it in and publish it alongside the demos."
+                    }
+                }
+                card (background: "#61605f", position: "relative", margin_y: "40", radius: "0", border_width: "1.0", border_color: "#000000", id: "zen-benefits", role: "article", color: "#ffffff", max_width: "510px", use: "scroll_reveal") {
+                    image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "400", height: "23")
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "Why jump in? For the joy of shipping clean work, sharing ideas, and showing how smooth building in SpaceIDE really is. This page works equally well as a spark for active builders, a friendly guide for people learning the ropes, and a snapshot of clever front-end habits."
+                    }
+                }
+                card (background: "#61605f", position: "relative", margin_y: "22", radius: "0", border_width: "1.0", border_color: "#000000", id: "zen-requirements", role: "article", color: "#ffffff", max_width: "510px", bg_image: "https://csszengarden.com/012/bandwidthkiller-alpha.jpg", bg_mode: "bottom-center", use: "scroll_reveal") {
+                    image (src: "https://csszengarden.com/012/to_h3back_04.gif", width: "400", height: "23")
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "Whenever possible, keep your HTML, CSS, and JavaScript straightforward, readable, and well-supported. Newer browser features are great when used thoughtfully or paired with sensible fallbacks. This showcase celebrates dependable, everyday craft rather than fragile tricks that only work in one corner of the web. The main check is simply that your files run cleanly without errors."
+                    }
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "Building with clean, separate files also makes it easy to spot how different browsers render your work. Stick to solid habits and your pages should behave predictably across current setups. Because screens and browsers vary so widely—especially on phones and tablets—exact pixel alignment won't happen everywhere. That is completely fine; just test across a few viewports and browsers so your page holds up smoothly on desktop and mobile alike."
+                    }
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "Please share original work and respect copyright. Keep things tasteful and aim for distinct, memorable themes rather than repeating the exact same look over and over."
+                    }
+                    p (padding: "12", color: "#ffffff", align: "left") {
+                        "This project is both a sandbox and a reference. You keep copyright to your own creations (aside from any noted exceptions in the"
+                        link "submission guidelines" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://csszengarden.com/pages/submit/guidelines/")
+                        "), while sharing your"
+                        abbr (title: "Unified HTML, CSS & JS in SpaceIDE", color: "#ffffff") {
+                            "HTML, CSS & JS"
+                        }
+                        "under a matching open license so other builders can study how your HTML, CSS, and JavaScript fit together."
+                        link "one on this site" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://creativecommons.org/licenses/by-nc-sa/3.0/")
+                    }
+                    p (padding: "12", role: "contentinfo", color: "#ffffff", align: "left") {
+                        "By"
+                        link "Dave Shea" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://daveshea.com/")
+                        ". Now available:"
+                        link "SpaceIDE Guide" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://www.amazon.com/exec/obidos/ASIN/0321303474/mezzoblue-20/")
+                        "."
+                    }
+                }
+                footer (align: "center", position: "relative", radius: "0", color: "#ffffff", bg_image: "https://csszengarden.com/012/to_footerback_07.gif", bg_mode: "top-left") {
+                    link "starter bundle" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://validator.w3.org/check/referer")
+                    link "HTML, CSS & JS" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://jigsaw.w3.org/css-validator/check/referer")
+                    link "CC" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://creativecommons.org/licenses/by-nc-sa/3.0/")
+                    link "A11y" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://www.csszengarden.com/pages/faq/#:~:text=Is%20the%20CSS%20Zen%20Garden%20fully%20accessible")
+                    link "GH" (color: "#ffae00", weight: "bold", underline: "false", hover_color: "#cccccc", href: "https://github.com/mezzoblue/csszengarden.com")
+                }
+            }
+        }
+            row (align: "center", gap: "12px") {
+            button "↑ Back to Top" (use: "jq_back_to_top")
+            button "Next Design (#013) →" (href: "zen_013.space", use: "page_turn_next")
+        }
+}
+}

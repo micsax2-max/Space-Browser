@@ -1,0 +1,60 @@
+space "SpaceIDE Showcase — Page 13 Recoded .scm Gallery (3 Designs)" (version: "1.0.0", author: "SpaceIDE Showcase", hide_author: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #070b14
+        surface: #111827
+        accent: #38bdf8
+        link_color: #38bdf8
+        text_primary: #f1f5f9
+        text_muted: #94a3b8
+        border: rgba(56, 189, 248, 0.28)
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "../modules/studio_ui.scm"
+    }
+    @module {
+        src: "../modules/motion.scm"
+    }
+    @module {
+        src: "../modules/pageturn.scm"
+    }
+
+    navbar "Page 13 Gallery" (use: "studio_nav", theme: "dark_space", href: "zen_pg13_index.space") {
+        nav_link "← Pg 12" (href: "../zengarden_pg12/zen_pg12_index.space")
+        nav_link "Page 13" (href: "zen_pg13_index.space")
+        nav_link "Pg 6 →" (href: "../zengarden_pg6/zen_pg6_index.space")
+        nav_link "All Zen" (href: "../zengarden_all_index.space")
+        nav_link ".scm Demos" (href: "../zen_scm_showcase.space")
+        nav_link "Bridge" (href: "space://home.space")
+    }
+
+    web_stage (max_width: "1060") {
+        panel "Recoded Page 13 Designs (3 Designs) — Fitted web_stage + .scm Polish" (padding: "24px") {
+            p "Every design on Page 13 has been reworked with fitted web_stage widths, readable typography, contrast fixes, working local sibling links, GSAP scroll progress bars, Framer scroll-reveal sections, and 60 FPS page-turn navigation."
+            grid (columns: "12", gap: "14px") {
+                card "Zen Design #001" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #001 →" (href: "zen_001.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/001/")
+                    }
+                }
+                card "Zen Design #002" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #002 →" (href: "zen_002.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/002/")
+                    }
+                }
+                card "Zen Design #003" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #003 →" (href: "zen_003.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/003/")
+                    }
+                }
+            }
+        }
+    }
+}

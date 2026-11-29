@@ -1,0 +1,150 @@
+space "SpaceIDE Showcase — Page 11 Recoded .scm Gallery (18 Designs)" (version: "1.0.0", author: "SpaceIDE Showcase", hide_author: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #070b14
+        surface: #111827
+        accent: #38bdf8
+        link_color: #38bdf8
+        text_primary: #f1f5f9
+        text_muted: #94a3b8
+        border: rgba(56, 189, 248, 0.28)
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "../modules/studio_ui.scm"
+    }
+    @module {
+        src: "../modules/motion.scm"
+    }
+    @module {
+        src: "../modules/pageturn.scm"
+    }
+
+    navbar "Page 11 Gallery" (use: "studio_nav", theme: "dark_space", href: "zen_pg11_index.space") {
+        nav_link "← Pg 10" (href: "../zengarden_pg10/zen_pg10_index.space")
+        nav_link "Page 11" (href: "zen_pg11_index.space")
+        nav_link "Pg 12 →" (href: "../zengarden_pg12/zen_pg12_index.space")
+        nav_link "All Zen" (href: "../zengarden_all_index.space")
+        nav_link ".scm Demos" (href: "../zen_scm_showcase.space")
+        nav_link "Bridge" (href: "space://home.space")
+    }
+
+    web_stage (max_width: "1060") {
+        panel "Recoded Page 11 Designs (18 Designs) — Fitted web_stage + .scm Polish" (padding: "24px") {
+            p "Every design on Page 11 has been reworked with fitted web_stage widths, readable typography, contrast fixes, working local sibling links, GSAP scroll progress bars, Framer scroll-reveal sections, and 60 FPS page-turn navigation."
+            grid (columns: "12", gap: "14px") {
+                card "Zen Design #022" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #022 →" (href: "zen_022.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/022/")
+                    }
+                }
+                card "Zen Design #023" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #023 →" (href: "zen_023.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/023/")
+                    }
+                }
+                card "Zen Design #024" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #024 →" (href: "zen_024.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/024/")
+                    }
+                }
+                card "Zen Design #025" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #025 →" (href: "zen_025.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/025/")
+                    }
+                }
+                card "Zen Design #026" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #026 →" (href: "zen_026.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/026/")
+                    }
+                }
+                card "Zen Design #027" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #027 →" (href: "zen_027.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/027/")
+                    }
+                }
+                card "Zen Design #028" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #028 →" (href: "zen_028.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/028/")
+                    }
+                }
+                card "Zen Design #029" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #029 →" (href: "zen_029.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/029/")
+                    }
+                }
+                card "Zen Design #030" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #030 →" (href: "zen_030.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/030/")
+                    }
+                }
+                card "Zen Design #031" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #031 →" (href: "zen_031.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/031/")
+                    }
+                }
+                card "Zen Design #032" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #032 →" (href: "zen_032.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/032/")
+                    }
+                }
+                card "Zen Design #033" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #033 →" (href: "zen_033.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/033/")
+                    }
+                }
+                card "Zen Design #034" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #034 →" (href: "zen_034.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/034/")
+                    }
+                }
+                card "Zen Design #035" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #035 →" (href: "zen_035.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/035/")
+                    }
+                }
+                card "Zen Design #036" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #036 →" (href: "zen_036.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/036/")
+                    }
+                }
+                card "Zen Design #037" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #037 →" (href: "zen_037.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/037/")
+                    }
+                }
+                card "Zen Design #038" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #038 →" (href: "zen_038.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/038/")
+                    }
+                }
+                card "Zen Design #039" (span: "4", padding: "14px", use: "hover_lift") {
+                    row (gap: "8px") {
+                        button "Open #039 →" (href: "zen_039.space", use: "page_turn_next", background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 26px, size: 11.5px)
+                        link "Original" (href: "https://csszengarden.com/039/")
+                    }
+                }
+            }
+        }
+    }
+}
