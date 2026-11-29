@@ -1,0 +1,54 @@
+name = "space_browser"
+product-name = "Space Browser"
+identifier = "dev.michaelsaxon.spacebrowser"
+version = "1.0.0"
+
+# Optional description and homepage metadata
+description = "A custom decentralized browser and studio environment for space-sml.com"
+homepage = "https://space-sml.com"
+authors = ["Michael Saxon"]
+
+out-dir = "target/release"
+
+# Explicitly list the target binaries to bundle
+binaries = [
+  { path = "space_browser", main = true },
+  { path = "space-ide" },
+  { path = "space-directory" },
+  { path = "space_universe" }
+]
+
+# Bundled websites, media, .scm modules, language packs, directory, docs & space_universe assets
+resources = [
+  "home.space",
+  "cinema.space",
+  "stardust.space",
+  "code.space",
+  "ide-guide.space",
+  "webring.space",
+  "spacelist.space",
+  "spacelist.html",
+  "space_sml_website.space",
+  "yellowpages.space",
+  "index.sml",
+  "media",
+  "languages",
+  "directory",
+  "docs",
+  "assets",
+  { src = "../space_universe/assets", target = "space_universe/assets" },
+  { src = "../space_universe/README.md", target = "space_universe/README.md" }
+]
+
+# Desired release installer and bundle formats
+formats = [
+  "dmg",      # macOS disk image
+  "app"       # macOS application bundle
+]
+
+# Application icons for each platform
+icons = [
+  "assets/icon.ico",
+  "assets/icon.icns",
+  "assets/icon.png"
+]

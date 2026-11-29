@@ -1,0 +1,103 @@
+space "Internet 2 — Stardust Split-Lab, Animated GIFs & Observatory" (version: "0.9.0", author: "Michael & Anne Saxon", hide_author: true, hide_theme_icon: true, hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #050811
+        surface: rgba(11, 18, 34, 0.88)
+        accent: #38bdf8
+        border: rgba(56, 189, 248, 0.30)
+        text_primary: #f0f6fc
+        text_muted: #94a3b8
+        font_heading: helvetica
+        font_body: system-ui
+        font_mono: "consolas / menlo"
+        font_display: impact
+        font_size: 14px
+        heading_size: 26px
+        subheading_size: 16px
+    }
+    @ambient {
+        src: "media/galaxy_soundscape.wav"
+        volume: 0.18
+    }
+    @module {
+        src: "media/modules/motion.scm"
+    }
+    @module {
+        src: "media/modules/gsap.scm"
+    }
+    @module {
+        src: "media/modules/moment.scm"
+    }
+    @module {
+        src: "media/modules/pageturn.scm"
+    }
+    @module {
+        src: "media/modules/studio_ui.scm"
+    }
+    navbar "The Bridge" (href: "space://home.space", theme: dark_space, use: studio_nav) {
+        nav_link "Bridge" (href: "space://home.space")
+        nav_link "Cinema" (href: "space://internet2.space/cinema.space")
+        nav_link "Stardust" (href: "space://internet2.space/stardust.space")
+        nav_link "Code" (href: "space://internet2.space/code.space")
+        nav_link "IDE" (href: "space://internet2.space/ide-guide.space")
+        nav_link "Webring" (href: "space://internet2.space/webring.space")
+        nav_link "Universe" (href: "media/zen_space_universe.space")
+        nav_link ".scm" (href: "media/zen_scm_showcase.space")
+        nav_link "Pages" (href: "space://spacelist.space")
+        nav_link "Spec" (href: "space://sml.docs/reference.space")
+    }
+    section (use: gsap_scroll_progress)
+    row (gap: 10px, align: center) {
+        badge "✨ OBSERVATORY TELEMETRY" (use: pulse_glow)
+        badge "00:00:00" (format: "HH:mm:ss", use: moment_clock)
+        button "← 1080p Cinema" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://internet2.space/cinema.space")
+        button "Next: Space Code & SQL →" (background: rgba(11, 18, 34, 0.88), border_color: #38bdf8, border_width: 1, color: #f0f6fc, radius: 6px, height: 24px, size: 11.5px, href: "space://internet2.space/code.space")
+    }
+    banner "DEEP SPACE OBSERVATORY • TIMED MULTI-IMAGE SLIDESHOW BANNER" (height: 660px, radius: 12px, interval: 4s, src: "media/comet-2-suns.jpeg", images: "media/comet-2-suns.jpeg, media/frozen-world.jpeg, media/nebula.jpeg, media/large-red-star.jpeg", dim: 0.28, full_resolution: true, subtitle: "4-Image Timed Slideshow Banner (4s Interval) • Animated GIF Playback • Locked 4:3 & 3:4 Gallery Ratios")
+    grid (columns: 12, gap: 16px) {
+        gallery "Interactive GPU Texture Lab — Drag Slider to Dissolve Text into Stardust" (columns: 3, span: 12, id: lab, snap_vertical: true) {
+            item "Before / After Stardust Dissolve" (ratio: 4-3, mode: split_compare) {
+                before: "media/internet2_hero.jpg"
+                after: "media/galaxy_pure_1080p.jpg"
+                caption: "Drag the interactive GPU split slider left & right to materialize or dissolve 'INTERNET 2'!"
+            }
+            item "Phase II — Cosmic Lightning Arc" (ratio: 4-3, margin_y: 32px) {
+                src: "media/galaxy_disintegrating_1080p.jpg"
+                caption: "Captured mid-disintegration at t = 2.9s as comet energy shatters typography into particles."
+            }
+            item "Phase III — Pure Andromeda Spiral" (ratio: 4-3, mode: vr180, margin_y: 32px) {
+                src: "media/galaxy_pure_1080p.jpg"
+                caption: "Stereoscopic VR180-ready viewport framing of the rotating galactic core."
+            }
+        }
+        panel "Native Animated GIF Playback & Pictorial Rollover Buttons" (span: 6, wrap: true, snap_vertical: true) {
+            headline: "Multi-Frame GPU GIF Decoder & Transparent Stickers"
+            status: "Frame-Accurate Animation Timing Without Heavy WebView Processes"
+            gif "HTML to Space Code Live Animated GIF" (width: 520px, radius: 10px, src: "media/html-to-space-code-animation.gif", caption: "Live multi-frame animated GIF decoded directly into GPU frame textures.", full_resolution: true)
+            p {
+                "Use the gif or sticker tag in SML—or click '🎨 Zen Pictures' next to 'New' in SpaceIDE—to place animated GIFs, transparent PNG stickers, and interactive rollover image buttons anywhere on your page."
+            }
+        }
+        panel "Animated GIF, Multi-Banner & Gallery Ratio Grammar" (span: 6, wrap: true, snap_vertical: true) {
+            headline: "Clean Declarative Media Blocks"
+            status: "Multi-Image Banners (interval: 4s) & Gallery Ratios (4-3, 3-4, 16-9, 16-8)"
+            pre (wrap: true, font: "consolas / menlo") {
+                "banner \"Observatory\" (\n  images: \"media/comet-2-suns.jpeg, media/frozen-world.jpeg, media/nebula.jpeg\",\n  interval: 4s,\n  height: 220px\n)\n\ngif \"Animated Transform\" (\n  src: \"media/html-to-space-code-animation.gif\",\n  width: 520px\n)\n\ngallery \"Plates\" (columns: 3, ratio: 4-3) {\n  item \"Binary Suns\" (ratio: 4-3) {\n    src: \"media/comet-2-suns.jpeg\"\n  }\n}"
+            }
+        }
+        gallery "Deep Space Observatory — High-Resolution Cosmic Plates (Locked 4:3 Ratio)" (columns: 3, span: 12, min_height: 528px, ratio: 4-3, id: observatory_plates, snap_vertical: true) {
+            item "Binary Suns & Comet Trajectory" (ratio: 4-3, margin_y: 14px) {
+                src: "media/comet-2-suns.jpeg"
+                caption: "High-resolution dual-star perihelion capture rendered directly in GPU texture memory."
+            }
+            item "Ringed Cryo-World Survey" (ratio: 4-3, margin_y: 14px) {
+                src: "media/frozen-world.jpeg"
+                caption: "Deep-space glacial exoplanet with ice-crystal planetary ring system."
+            }
+            item "Crimson & Sapphire Emission Nebula" (ratio: 4-3, margin_y: 14px) {
+                src: "media/nebula.jpeg"
+                caption: "Multi-spectral stellar nursery plate with zero DOM compression artifacts."
+            }
+        }
+    }
+}

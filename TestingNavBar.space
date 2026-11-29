@@ -1,0 +1,43 @@
+space "Untitled Studio Space" (version: "0.9.0", author: "SpaceIDE Creator", hide_title_banner: true) {
+    @module (src: "modules/motion.scm")
+    @module (src: "modules/heading_shadow.scm")
+    @module (src: "modules/ui_fx.scm")
+    @theme {
+        mode: dark
+        background: #090b10
+        surface: rgba(18, 22, 32, 0.90)
+        accent: #d4af37
+        border: rgba(212, 175, 55, 0.30)
+        font_heading: helvetica
+        font_body: system-ui
+    }
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+    navbar "Untitled Studio Space" (href: "#top", use: studio_nav) {
+        nav_link "Home" (href: "#top")
+        nav_link "Showcase" (href: "#showcase")
+        nav_link "Gallery" (href: "#gallery")
+        nav_link "SpacePages" (href: "space://spacelist.space")
+        nav_link "Contact" (href: "#contact")
+    }
+    grid (columns: 12, gap: 16px) {
+        banner "Classic Web Studio" (span: 12, align: center, wrap: true, height: 185px, radius: 12px, background: rgba(10, 14, 24, 0.72), src: "media/high-res-coastal-study.jpeg", dim: 0.32, use: scroll_reveal) {
+            h1 "Welcome to Your New Space" (align: center, size: 32px, color: #fef08a, use: heading_shadow_3d)
+            p "Classic navigation, pictorial banner & smooth zero-JS .scm effects — ready to edit visually or in live SML." (align: center, color: #e2e8f0)
+        }
+        panel "Navigation" (span: 3, align: left, wrap: true, radius: 10px, background: rgba(16, 22, 36, 0.92), use: hover_lift) {
+            button "🏠 Home" (width: 180px, height: 34px, radius: 7px, color: #f8fafc, background: #1e293b, hover_background: #d4af37, hover_color: #090b10, href: "home.space")
+            button "📖 About Us" (width: 180px, height: 34px, radius: 7px, color: #f8fafc, background: #1e293b, hover_background: #d4af37, hover_color: #090b10, href: "#about")
+            button "🚀 Projects" (width: 180px, height: 34px, radius: 7px, color: #f8fafc, background: #1e293b, hover_background: #d4af37, hover_color: #090b10, href: "#projects")
+            button "🖼 Gallery" (width: 180px, height: 34px, radius: 7px, color: #f8fafc, background: #1e293b, hover_background: #d4af37, hover_color: #090b10, href: "cinema.space")
+            button "✉ Contact" (width: 180px, height: 34px, radius: 7px, color: #f8fafc, background: #1e293b, hover_background: #d4af37, hover_color: #090b10, href: "#contact")
+        }
+        panel "Main Stage" (span: 9, align: left, wrap: true, radius: 10px, use: scroll_reveal) {
+            h2 "Classic Web Layout + Modern Effects" (color: #f8fafc, use: heading_shadow_neon)
+            badge "✨ Zero-JS .scm Effects Active" (use: pulse_glow)
+            "Click any box, button, or heading on the canvas to restyle colors, fonts, alignment, and links — or drag edges to adjust 12-column spans."
+            "Use + Insert in the toolbar to add cards, galleries, interactive image maps, videos, or extra .scm modules."
+        }
+    }
+}

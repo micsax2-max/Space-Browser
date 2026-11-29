@@ -1,0 +1,195 @@
+space "SpacePages Directory — spacelist.space" (version: "0.9.0", author: "Spatial Web Collective", hide_author: true, hide_theme_icon: true, hide_title_banner: true) {
+    registry {
+        author: "Spatial Web Collective"
+        category: "Webrings & Portals"
+        description: "Decentralized Yellow Pages, search engine, and community registry for .space and .sml websites."
+        space_uri: "space://spacelist.space"
+        tags: "directory, yellow pages, search, webring, sml, portal"
+        title: "SpacePages Directory (spacelist.space)"
+        url: "https://spacelist.space/spacelist.space"
+        version: "0.9.0"
+    }
+    @theme {
+        mode: dark
+        background: #080b12
+        surface: rgba(18, 24, 38, 0.90)
+        accent: #facc15
+        border: rgba(250, 204, 21, 0.28)
+        text_primary: #f8fafc
+        text_muted: #94a3b8
+        font_heading: helvetica
+        font_body: system-ui
+        font_mono: "consolas / menlo"
+        font_display: impact
+        font_size: 14.0px
+        heading_size: 26.0px
+        subheading_size: 16.5px
+    }
+    @state {
+        active_category: all
+        search_query: ""
+        sub_author: ""
+        sub_category: "Music & Audio"
+        sub_desc: ""
+        sub_tags: ""
+        sub_title: ""
+        sub_url: "https://"
+    }
+    grid (columns: 12, gap: 16px) {
+        panel "Spatial Yellow Pages — spacelist.space" (span: 12, align: center) {
+            headline: "The Spatial Web Directory & Decentralized Search Portal"
+            status: "Indexing verified .space & .sml creators across Music, Fine Art, Literature, Rust Labs & Peer Webrings"
+            image (align: center, width: 1296px, radius: 10px, src: "media/space-pages-directory-banner.jpg", alt: "SpacePages Directory")
+            p (size: 14.5px) {
+                "Type any artist, genre, tag, or domain below — or filter by category — to explore native Spatial Markup websites instantly."
+            }
+            row (gap: 10px, align: center) {
+                input (width: 520px, name: search_query, placeholder: "Search .space sites, artists, genres, flac, vr180, rust...", type: search)
+                button "✕ Clear" (set: "search_query=;active_category=all")
+            }
+            row (gap: 10px, align: center) {
+                button "📒 All Categories (9)" (color: #0f172a, background: #facc15, set: "active_category=all")
+                button "🎵 Music & Audio" (set: "active_category=music")
+                button "🖼 Art & Galleries" (set: "active_category=art")
+                button "📜 Libretti & Literature" (set: "active_category=literature")
+                button "🦀 Code & Rust" (set: "active_category=code")
+                button "🪐 Webrings & Portals" (set: "active_category=portals")
+            }
+        }
+        card "The Amber Conservatory" (span: 4, visible_if: active_category == "music" || active_category == "all") {
+            href: "space://saxon.studio/index.space"
+            author: "Michael & Anne Saxon"
+            badge: "Music & Audio"
+            tags: "progressive rock, orchestral, flac, vr180, restoration"
+            p {
+                "Theatrical concept albums, multi-part choral arrangements, lossless FLAC streaming, and Victorian plate restorations."
+            }
+        }
+        card "Anne's Lyric Study" (span: 4, visible_if: active_category == "literature" || active_category == "all") {
+            href: "space://anne.local/index.space"
+            author: "Anne Saxon"
+            badge: "Libretti & Literature"
+            tags: "libretti, poetry, river dee, manuscripts, georgia"
+            p {
+                "Poetic manuscripts, seasonal libretti, and theatrical verse studies typeset in Georgia and Trebuchet."
+            }
+        }
+        card "Rust Audio DSP Lab" (span: 4, visible_if: active_category == "code" || active_category == "all") {
+            href: "space://dsp.rust/main.space"
+            author: "Spatial Audio Systems"
+            badge: "Rust & Code Labs"
+            tags: "rust, dsp, synthesizers, reverb, rodio, realtime"
+            p {
+                "Zero-allocation Rust audio synthesis kernels, convolution reverbs, and real-time waveform visualizers."
+            }
+        }
+        card "Prog Opera Guild Hub" (span: 4, visible_if: active_category == "portals" || active_category == "all") {
+            href: "space://prog.ring/hub.space"
+            author: "Prog Ring Curators"
+            badge: "Webrings & Portals"
+            tags: "webring, prog opera, concept albums, portal, guild"
+            p {
+                "Peer-to-peer webring connecting independent progressive rock ensembles, theatrical composers, and concept-album studios."
+            }
+        }
+        card "SML Standard Elements & Font Suite" (span: 4, visible_if: active_category == "code" || active_category == "all") {
+            href: "space://sml.docs/reference.space"
+            author: "SpaceBrowser Spec Group"
+            badge: "Rust & Code Labs"
+            tags: "sml, specification, fonts, forms, sql, ide"
+            p {
+                "Interactive reference guide to Spatial Markup Language v0.9 tags, 10 cross-platform fonts, reactive @state, and live SQL tables."
+            }
+        }
+        card "Silver Halide Glass Plate Archive" (span: 4, visible_if: active_category == "art" || active_category == "all") {
+            href: "space://halide.gallery/plates.space"
+            author: "Clara Vance"
+            badge: "Fine Art & Photography"
+            tags: "photography, glass plates, split_compare, restoration, monochrome"
+            p {
+                "High-resolution 19th-century wet-collodion coastal glass plates with interactive before/after split-slider restorations."
+            }
+        }
+        card "Solstice Stereoscopic VR180 Pavilion" (span: 4, visible_if: active_category == "art" || active_category == "all") {
+            href: "space://vr180.art/pavilion.space"
+            author: "Alistair Reid"
+            badge: "Fine Art & Photography"
+            tags: "vr180, stereoscopic, fine art, exhibition, 3d"
+            p {
+                "Immersive side-by-side stereoscopic architectural photography and candlelit cathedral acoustic captures."
+            }
+        }
+        card "Chester Early Music & Choral Consort" (span: 4, visible_if: active_category == "music" || active_category == "all") {
+            href: "space://choral.chester.uk/consort.space"
+            author: "St. Werburgh Ensemble"
+            badge: "Music & Audio"
+            tags: "choral, polyphony, flac, woodwinds, live"
+            p {
+                "Four-part vocal polyphony, baroque woodwind recitals, and uncompressed 24-bit studio stems."
+            }
+        }
+        card "Northern Folio & Broadside Press" (span: 4, visible_if: active_category == "literature" || active_category == "all") {
+            href: "space://foliopress.org/issue04.space"
+            author: "Eleanor & Thomas Marsh"
+            badge: "Libretti & Literature"
+            tags: "literature, essays, typography, anthology, serif"
+            p {
+                "Quarterly spatial journal of serialized fiction, stage libretti, and essays on distraction-free digital reading."
+            }
+        }
+        panel "Submit Your .space Site to SpacePages" (span: 7, snap_vertical: true) {
+            headline: "Instant Decentralized Listing (registry.sml)"
+            status: "Adds your site live to SpacePages and appends to local registry.sml / community PR queue"
+            form (action: "space://spacelist.space/submit", method: get) {
+                row (gap: 10px) {
+                    input (width: 260px, name: sub_title, placeholder: "Site Title (e.g. Northern Synth Lab)", type: text)
+                    input (width: 280px, name: sub_url, placeholder: "https://yoursite.org/index.space", type: url)
+                }
+                row (gap: 10px) {
+                    select (label: "Category", name: sub_category) {
+                        option "Music & Audio" (value: "Music & Audio")
+                        option "Fine Art & Photography" (value: "Fine Art & Photography")
+                        option "Libretti & Literature" (value: "Libretti & Literature")
+                        option "Rust & Code Labs" (value: "Rust & Code Labs")
+                        option "Webrings & Portals" (value: "Webrings & Portals")
+                    }
+                    input (width: 240px, name: sub_author, placeholder: "Creator / Studio Name", type: text)
+                }
+                input (width: 540px, name: sub_tags, placeholder: "Comma-separated tags (e.g. progressive rock, flac, vr180, rust)", type: text)
+                input (width: 540px, name: sub_desc, placeholder: "One-sentence summary of your .space creation...", type: text)
+                row (gap: 12px) {
+                    button "➕ Register .space in Directory" (color: #052e16, background: #22c55e, type: submit)
+                    email "✉ Submit via Maintainer Email" (to: "registry@spacelist.space", subject: "SpacePages Registry Submission")
+                }
+            }
+        }
+        panel "Self-Hostable registry.sml Schema" (span: 5, min_height: 318px, snap_vertical: true) {
+            headline: "Drop Into Any .space Root File"
+            status: "Auto-discovered by the Rust space-directory crawler"
+            p (size: 13px) {
+                "Include a registry block inside your root .space document so peer indexers categorize your site without DOM scraping:"
+            }
+            code {
+                "registry {\n  title: \"The Amber Conservatory\"\n  url: \"https://saxon.studio/index.space\"\n  category: \"Music & Audio\"\n  author: \"Michael & Anne Saxon\"\n  tags: \"progressive rock, flac, vr180\"\n  description: \"Concept albums & restorations.\"\n}"
+            }
+        }
+        portals "Decentralized Webring Hubs & Regional Peers" (columns: 4, span: 12) {
+            portal "The Amber Conservatory" {
+                target: "space://saxon.studio/index.space"
+                badge: "Flagship Music & Art"
+            }
+            portal "Anne's Lyric Study" {
+                target: "space://anne.local/index.space"
+                badge: "Libretti & Poetry"
+            }
+            portal "Prog Opera Guild Ring" {
+                target: "space://prog.ring/hub.space"
+                badge: "Theatrical Webring"
+            }
+            portal "Rust Audio DSP Lab" {
+                target: "space://dsp.rust/main.space"
+                badge: "Code & Synthesizers"
+            }
+        }
+    }
+}

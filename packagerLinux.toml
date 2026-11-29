@@ -1,0 +1,68 @@
+name = "space_browser"
+product-name = "Space Browser"
+identifier = "dev.michaelsaxon.spacebrowser"
+version = "1.0.0"
+
+# Optional description and homepage metadata
+description = "A custom decentralized browser and studio environment for space-sml.com"
+homepage = "https://space-sml.com"
+authors = ["Michael Saxon"]
+category = "Developer Tool"
+
+# Output directory where `cargo build --release` places compiled Linux binaries
+out-dir = "target/release"
+
+# Explicitly list the target binaries to bundle into /usr/bin/
+binaries = [
+  { path = "space_browser", main = true },
+  { path = "space-ide" },
+  { path = "space-directory" },
+  { path = "space_universe" }
+]
+
+# Bundled websites, media, .scm modules, language packs, directory, docs & space_universe assets
+resources = [
+  "home.space",
+  "cinema.space",
+  "stardust.space",
+  "code.space",
+  "ide-guide.space",
+  "webring.space",
+  "spacelist.space",
+  "spacelist.html",
+  "space_sml_website.space",
+  "yellowpages.space",
+  "index.sml",
+  "media",
+  "languages",
+  "directory",
+  "docs",
+  "assets",
+  { src = "../space_universe/assets", target = "space_universe/assets" },
+  { src = "../space_universe/README.md", target = "space_universe/README.md" }
+]
+
+# Desired release installer and bundle formats for Linux Mint (.deb and AppImage)
+formats = [
+  "deb",
+  "appimage"
+]
+
+# Application icons
+icons = [
+  "assets/icon.png",
+  "assets/icon.ico",
+  "assets/icon.icns"
+]
+
+# Debian / Linux Mint (.deb) package settings
+[deb]
+section = "web"
+priority = "optional"
+depends = [
+  "sqlite3",
+  "ffmpeg",
+  "libgtk-3-0",
+  "libwebkit2gtk-4.1-0 | libwebkit2gtk-4.0-37",
+  "libasound2t64 | libasound2"
+]
