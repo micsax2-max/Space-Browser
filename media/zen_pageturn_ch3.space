@@ -1,0 +1,44 @@
+space "Chapter III — The Living Library (pageturn.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: dark
+        background: #0f172a
+        surface: #1e293b
+        border: rgba(251, 191, 36, 0.28)
+        text_primary: #f8fafc
+        text_muted: #cbd5e1
+        accent: #fbbf24
+        link_color: #fcd34d
+        font_heading: "georgia"
+        font_body: "georgia"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/pageturn.scm"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    web_stage (max_width: "880") {
+        row (align: "center", gap: "12px") {
+            badge "📖 PAGE 3 OF 3 — MIDNIGHT FOLIO EDITION" (use: "pulse_glow")
+            button "← All .scm Zen Demos" (href: "zen_scm_showcase.space", use: "page_turn_prev")
+        }
+
+        panel (padding: "40px", use: "scroll_reveal") {
+            h1 "Chapter III: The Living Library" (align: "center")
+            p "From light parchment to botanical sage to midnight folio — SpaceBrowser's native GPU renderer smoothly turns between any light or dark .space themes without a single line of JavaScript." (align: "center")
+
+            card "Add Page Turns in SpaceIDE" (padding: "22px") {
+                p "Open any page in SpaceIDE → click ✨ Extras ▾ → 📖 Page Turn FX (.scm) to import modules/pageturn.scm or attach page_turn_next / page_turn_prev / page_turn_curl to any button."
+            }
+
+            row (align: "center", gap: "16px") {
+                button "← Previous Page (Chapter II)" (href: "zen_pageturn_ch2.space", use: "page_turn_prev")
+                button "↺ Flip Back to Chapter I" (href: "zen_pageturn_book.space", use: "page_turn_fast")
+            }
+        }
+    }
+}

@@ -1,0 +1,71 @@
+space "Zen Studio Console — Music Plugin UI (.scm)" (version: "1.0.0", author: "SpaceIDE Showcase", hide_title_banner: true) {
+    @theme {
+        mode: dark
+        background: #0c0e12
+        surface: #161920
+        border: rgba(56, 189, 248, 0.28)
+        text_primary: #f8fafc
+        text_muted: #94a3b8
+        accent: #38bdf8
+        link_color: #38bdf8
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @state {
+        studio_theme: "studio_cyan"
+        fx_mode: "master"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    @module {
+        src: "modules/colorful.scm"
+    }
+
+    @module {
+        src: "modules/heading_shadow.scm"
+    }
+
+    navbar "STUDIO CONSOLE // MK-II" (use: "studio_nav", href: "zen_studio_console.space") {
+        nav_link "CONSOLE" (href: "zen_studio_console.space")
+        nav_link "ALL .SCM DEMOS" (href: "zen_scm_showcase.space")
+        nav_link "COLOR STUDIO" (href: "zen_colorful_picker.space")
+        nav_link "HEADING SHADOWS" (href: "zen_heading_shadows.space")
+        nav_link "BRIDGE HOME" (href: "space://home.space")
+    }
+
+    web_stage (max_width: "1100") {
+        panel (padding: "28px", align: "center") {
+            h1 "Hardware Music-Plugin Console UI (.scm)" (use: "heading_shadow_neon", size: "34px", align: "center")
+            p "Brushed-metal faceplate gradients, recessed dark switch wells, glowing backlit LED pips, and physical click depression — powered natively by modules/studio_ui.scm with zero JavaScript." (align: "center")
+        }
+
+        card "Hardware Colour Themes (7 Presets)" (use: "studio_theme_switcher")
+
+        grid (columns: "12", gap: "18px") {
+            panel "Backlit Hardware Push-Buttons (use: \"studio_switch\")" (span: "6", padding: "22px") {
+                p "Click any hardware switch below to latch its LED and switch @state.fx_mode:"
+                row (gap: "8px") {
+                    button "MASTER" (use: "studio_switch", action: "set(fx_mode, \"master\")")
+                    button "ANALOG TAPE" (use: "studio_switch", action: "set(fx_mode, \"tape\")")
+                    button "SHIMMER VERB" (use: "studio_switch", action: "set(fx_mode, \"reverb\")")
+                    button "BYPASS" (use: "studio_switch", action: "set(fx_mode, \"bypass\")")
+                }
+                divider
+                output (label: "Active Rack Bus (@state.fx_mode)", name: fx_mode)
+                p "Standalone latching switches (click to toggle LED on/off):"
+                row (gap: "8px") {
+                    button "48V PHANTOM" (use: "studio_switch")
+                    button "LOW CUT 80HZ" (use: "studio_switch")
+                    button "MONO SUM" (use: "studio_switch")
+                }
+            }
+
+            card "Custom LED Accent Sync (Vanilla Colorful)" (span: "6", use: "theme_accent_picker")
+        }
+    }
+}

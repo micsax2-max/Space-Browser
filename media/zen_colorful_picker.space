@@ -1,0 +1,58 @@
+space "Zen Color Studio — Vanilla Colorful (.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: dark
+        background: #070b14
+        surface: #111827
+        border: rgba(56, 189, 248, 0.28)
+        text_primary: #f8fafc
+        text_muted: #94a3b8
+        accent: #38bdf8
+        link_color: #38bdf8
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/colorful.scm"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    @state {
+        brand_color: "#38BDF8"
+    }
+
+    web_stage (max_width: "1080") {
+        row (align: "center", gap: "12px") {
+            badge "🎨 VANILLA COLORFUL .SCM" (use: "pulse_glow")
+            button "← All .scm Zen Demos" (use: "studio_switch", theme: "dark_space", href: "zen_scm_showcase.space")
+        }
+
+        panel (padding: "30px", align: "center") {
+            h1 "Zen Color Studio: Vanilla Colorful in Native Rust" (align: "center")
+            p "Drag any Saturation/Value gradient pad or Rainbow Hue bar below to live-recolor this entire page's accent, background, or reactive @state variables at 60 FPS — zero JavaScript." (align: "center")
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card "Page Accent Color (theme.accent)" (span: "6", use: "theme_accent_picker")
+            card "Page Background Color (theme.background)" (span: "6", use: "theme_bg_picker")
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card "Reactive @state.brand_color Picker" (span: "6", use: "color_picker", target: "brand_color")
+            panel "Live @state Output & Swatches" (span: "6", padding: "20px") {
+                h3 "Bound @state Value"
+                output (label: "Active @state.brand_color", name: brand_color)
+                p "Click any quick swatch below to snap the page accent instantaneously:"
+                card "Quick Accent Swatches" (use: "color_swatches")
+            }
+        }
+    }
+}

@@ -1,0 +1,40 @@
+space "CSS Zen Garden — Master Translated Archive (129 Designs)" (version: "0.9.0", author: "SpaceBrowser HTML Translator", hide_author: true) {
+    @theme {
+        mode: dark
+        background: #0b1020
+        surface: #131b30
+        accent: #38bdf8
+        text_primary: #f1f5f9
+        text_muted: #94a3b8
+        border: rgba(56, 189, 248, 0.28)
+    }
+    panel "CSS Zen Garden Translated Galleries (Pages 6–13)" (span: 12, max_width: "920px", lock_middle: "true", position: "center", padding: "24px") {
+        p { "Browse 129 classic CSS Zen Garden designs translated from live HTML + CSS into native .space pages:" }
+        grid (columns: "12", gap: "14") {
+            card "Page 6 (#113–#130)" (span: 6, padding: "16px") {
+                button "Open Page 6 Gallery (18)" (href: "zengarden_pg6/zen_pg6_index.space")
+            }
+            card "Page 7 (#094–#112)" (span: 6, padding: "16px") {
+                button "Open Page 7 Gallery (18)" (href: "zengarden_pg7/zen_pg7_index.space")
+            }
+            card "Page 8 (#076–#093)" (span: 6, padding: "16px") {
+                button "Open Page 8 Gallery (18)" (href: "zengarden_pg8/zen_pg8_index.space")
+            }
+            card "Page 9 (#058–#075)" (span: 6, padding: "16px") {
+                button "Open Page 9 Gallery (18)" (href: "zengarden_pg9/zen_pg9_index.space")
+            }
+            card "Page 10 (#040–#057)" (span: 6, padding: "16px") {
+                button "Open Page 10 Gallery (18)" (href: "zengarden_pg10/zen_pg10_index.space")
+            }
+            card "Page 11 (#022–#039)" (span: 6, padding: "16px") {
+                button "Open Page 11 Gallery (18)" (href: "zengarden_pg11/zen_pg11_index.space")
+            }
+            card "Page 12 (#004–#021)" (span: 6, padding: "16px") {
+                button "Open Page 12 Gallery (18)" (href: "zengarden_pg12/zen_pg12_index.space")
+            }
+            card "Page 13 (#001–#003)" (span: 6, padding: "16px") {
+                button "Open Page 13 Gallery (3)" (href: "zengarden_pg13/zen_pg13_index.space")
+            }
+        }
+    }
+}

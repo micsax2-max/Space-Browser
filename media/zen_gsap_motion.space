@@ -1,0 +1,119 @@
+space "Zen Motion Studio — GSAP & Framer Motion (.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: dark
+        background: #060a10
+        surface: #0e1622
+        border: rgba(34, 211, 238, 0.22)
+        text_primary: #f1f5f9
+        text_muted: #94a3b8
+        accent: #22d3ee
+        link_color: #38bdf8
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    @module {
+        src: "modules/gsap.scm"
+    }
+
+    @module {
+        src: "modules/jquery.scm"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    web_stage (max_width: "1120") {
+        section (use: "gsap_scroll_progress")
+
+        row (align: "center", gap: "12px") {
+            badge "⚡ ZERO-JS .SCM DEMO" (use: "pulse_glow")
+            button "← All .scm Zen Demos" (use: "studio_switch", theme: "dark_space", href: "zen_scm_showcase.space")
+            button "Bootstrap UI Demo →" (use: "studio_switch", theme: "dark_space", href: "zen_bootstrap_ui.space")
+        }
+
+        panel (padding: "36px", align: "center", use: "scroll_reveal") {
+            h1 "Zen Motion Studio: 60 FPS Native Rust Animations" (use: "typewriter", speed: "26ms", align: "center")
+            p "Every scroll reveal, elastic bounce, floating card, marquee ticker, parallax band, and shimmer sweep on this page runs natively via modules/gsap.scm and modules/motion.scm — with zero JavaScript." (align: "center")
+            row (align: "center", gap: "14px") {
+                card "🎈 Levitating Hero Badge" (use: "gsap_float", padding: "14px", align: "center") {
+                    "Powered by gsap_float (3.0s sine wave)"
+                }
+            }
+        }
+
+        row (use: "marquee", speed: "58px", height: "42px") {
+            badge "⚡ FRAMER SCROLL-REVEAL"
+            badge "🏀 GSAP BOUNCE EASING"
+            badge "🌀 GSAP ELASTIC SPRING"
+            badge "🎈 CONTINUOUS FLOAT"
+            badge "🏔 SCROLL PARALLAX"
+            badge "✨ SHIMMER SWEEP"
+            badge "🔢 KPI COUNT-UP"
+            badge "0 KB JAVASCRIPT"
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card (span: "4", padding: "22px", align: "center", use: "scroll_reveal", duration: "1300ms", distance: "48px") {
+                h2 "60 FPS" (use: "count_up", duration: "2200ms", size: "36px", align: "center")
+                p "Native GPU Frame Rate" (align: "center")
+            }
+            card (span: "4", padding: "22px", align: "center", use: "scroll_reveal", duration: "1300ms", delay: "220ms", distance: "48px") {
+                h2 "0 KB" (use: "count_up", duration: "2200ms", size: "36px", align: "center")
+                p "JavaScript Bundle Required" (align: "center")
+            }
+            card (span: "4", padding: "22px", align: "center", use: "scroll_reveal", duration: "1300ms", delay: "440ms", distance: "48px") {
+                h2 "100%" (use: "count_up", duration: "2200ms", size: "36px", align: "center")
+                p "Declarative .space + .scm" (align: "center")
+            }
+        }
+
+        h2 "GSAP Easing Curves (Scroll Into View)" (use: "slide_left", duration: "1400ms", distance: "110px")
+
+        grid (columns: "12", gap: "18px") {
+            card "🏀 Bounce Ease (gsap_bounce)" (span: "4", padding: "22px", use: "gsap_bounce", duration: "1700ms", distance: "72px") {
+                "Drops in with classic GSAP ease-out bounce physics (1.7s, 72px travel) the moment it enters your viewport."
+            }
+            card "🌀 Elastic Spring (gsap_elastic)" (span: "4", padding: "22px", use: "gsap_elastic", duration: "1900ms", delay: "220ms", distance: "72px") {
+                "Snaps into place with damped harmonic spring overshoot — ideal for product launches and interactive callouts."
+            }
+            card "⚡ Crisp Back Overshoot (gsap_back)" (span: "4", padding: "22px", use: "gsap_back", duration: "1500ms", delay: "440ms", distance: "64px") {
+                "Subtle, snappy overshoot curve that gives cards tactile weight without feeling bouncy or distracting."
+            }
+        }
+
+        grid (columns: "12", gap: "18px") {
+            panel "🏔 GSAP Scroll Parallax Band" (span: "6", padding: "26px", use: "gsap_parallax", distance: "48px") {
+                "Scroll up and down slowly to watch this panel shift with viewport-relative parallax depth via use: \"gsap_parallax\"."
+            }
+            panel "✨ GSAP Shimmer Spotlight Card" (span: "6", padding: "26px", use: "gsap_shimmer", speed: "3.0s") {
+                "A continuous translucent light sheen sweeps smoothly across this card at 60 FPS via use: \"gsap_shimmer\" — perfect for premium plans and hero CTAs."
+            }
+        }
+
+        panel "Directional Entrances & Hover Elevation" (padding: "24px", use: "scroll_reveal", duration: "1200ms") {
+            grid (columns: "12", gap: "16px") {
+                card "← Slide In Left" (span: "4", padding: "18px", use: "slide_left", duration: "1500ms", distance: "110px") {
+                    "Glides in cleanly from the left edge when scrolled into view."
+                }
+                card "⬆ Hover Lift Card" (span: "4", padding: "18px", use: "hover_lift") {
+                    "Move your pointer over this card to trigger a crisp accent border highlight."
+                }
+                card "→ Slide In Right" (span: "4", padding: "18px", use: "slide_right", duration: "1500ms", delay: "250ms", distance: "110px") {
+                    "Glides in cleanly from the right edge with cubic ease-out."
+                }
+            }
+        }
+
+        row (align: "center", gap: "12px") {
+            button "↑ Back to Top" (use: "jq_back_to_top")
+            button "Next: Bootstrap.js UI Demo →" (href: "zen_bootstrap_ui.space")
+        }
+    }
+}

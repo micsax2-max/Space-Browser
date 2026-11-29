@@ -1,0 +1,109 @@
+space "Zen Temporal Telemetry — Moment.js (.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: dark
+        background: #090714
+        surface: #131024
+        border: rgba(245, 158, 11, 0.24)
+        text_primary: #f8fafc
+        text_muted: #a1a1aa
+        accent: #f59e0b
+        link_color: #fbbf24
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/moment.scm"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    @module {
+        src: "modules/gsap.scm"
+    }
+
+    @module {
+        src: "modules/jquery.scm"
+    }
+
+    @module {
+        src: "modules/studio_ui.scm"
+    }
+
+    web_stage (max_width: "1100") {
+        row (align: "center", gap: "12px") {
+            badge "🕒 MOMENT.JS .SCM ENGINE" (use: "pulse_glow")
+            button "← All .scm Zen Demos" (use: "studio_switch", theme: "dark_space", href: "zen_scm_showcase.space")
+            button "jQuery Toolkit Demo →" (use: "studio_switch", theme: "dark_space", href: "zen_jquery_toolkit.space")
+        }
+
+        panel (padding: "34px", align: "center", use: "scroll_reveal") {
+            h1 "Zen Temporal Telemetry: Live Rust Clocks & Countdowns" (align: "center")
+            p "Real-time clocks, formatted dates, launch countdown timers, and relative timestamps powered by modules/moment.scm — zero Moment.js bundle, zero external crates." (align: "center")
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card (span: "4", padding: "24px", align: "center", use: "gsap_bounce") {
+                p "LIVE UTC CLOCK (HH:mm:ss)" (align: "center")
+                h2 "00:00:00" (use: "moment_clock", format: "HH:mm:ss", size: "34px", align: "center")
+                p "Updates live every second" (align: "center")
+            }
+            card (span: "4", padding: "24px", align: "center", use: "gsap_bounce", delay: "100ms") {
+                p "TODAY'S DATE (ddd, MMM DD YYYY)" (align: "center")
+                h2 "Today" (use: "moment_date", format: "ddd, MMM DD YYYY", size: "26px", align: "center")
+                p "Native Rust calendar math" (align: "center")
+            }
+            card (span: "4", padding: "24px", align: "center", use: "gsap_bounce", delay: "200ms") {
+                p "ISO TIMESTAMP" (align: "center")
+                h3 "2026-01-01 00:00:00" (use: "moment_datetime", format: "YYYY-MM-DD HH:mm:ss", align: "center")
+                p "UTC Telemetry Sync" (align: "center")
+            }
+        }
+
+        panel (padding: "28px", align: "center", use: "gsap_shimmer") {
+            p "🚀 COUNTDOWN TO 2027 LAUNCH (2027-01-01 00:00:00 UTC)" (align: "center")
+            h1 "0d 00h 00m 00s" (use: "moment_countdown", target: "2027-01-01 00:00:00", size: "42px", align: "center")
+            p "Ticking live in SpaceBrowser via use: \"moment_countdown\"" (align: "center")
+        }
+
+        panel "🕰 Release Activity Feed (Moment.js fromNow)" (padding: "24px", use: "scroll_reveal") {
+            grid (columns: "12", gap: "14px") {
+                card "SpaceBrowser v0.9 .scm Engine" (span: "4", padding: "18px", use: "hover_lift") {
+                    badge "Released" (use: "moment_from_now", target: "2026-11-23 00:00:00")
+                    p "Added .scm Space Code Modules for Framer Motion, GSAP, Bootstrap, Moment & jQuery."
+                }
+                card "Zen Garden HTML-to-SML Batch" (span: "4", padding: "18px", use: "hover_lift") {
+                    badge "Completed" (use: "moment_from_now", target: "2026-11-20 00:00:00")
+                    p "Converted 129+ CSS Zen Garden designs with sub-5ms resize performance."
+                }
+                card "SpaceBrowser v1.0 Milestone" (span: "4", padding: "18px", use: "hover_lift") {
+                    badge "Scheduled" (use: "moment_from_now", target: "2027-01-01 00:00:00")
+                    p "Full native mesh publishing, SQLite apps, and visual SpaceIDE Studio."
+                }
+            }
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card (span: "4", padding: "20px", align: "center", use: "scroll_reveal") {
+                h2 "99.99%" (use: "count_up", size: "32px", align: "center")
+                p "Telemetry Uptime" (align: "center")
+            }
+            card (span: "4", padding: "20px", align: "center", use: "scroll_reveal", delay: "120ms") {
+                h2 "4.6ms" (use: "count_up", size: "32px", align: "center")
+                p "Frame Budget" (align: "center")
+            }
+            card (span: "4", padding: "20px", align: "center", use: "scroll_reveal", delay: "240ms") {
+                h2 "26" (use: "count_up", size: "32px", align: "center")
+                p "Passing Core Tests" (align: "center")
+            }
+        }
+
+        row (align: "center", gap: "12px") {
+            button "↑ Back to Top" (use: "jq_back_to_top")
+            button "Next: jQuery Toolkit Demo →" (href: "zen_jquery_toolkit.space")
+        }
+    }
+}

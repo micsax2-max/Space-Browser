@@ -1,0 +1,46 @@
+space "Chapter I — The Art of Turning Pages (pageturn.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: light
+        background: #fbf6ec
+        surface: #fffdf7
+        border: rgba(146, 64, 14, 0.20)
+        text_primary: #292524
+        text_muted: #78716c
+        accent: #b45309
+        link_color: #b45309
+        font_heading: "georgia"
+        font_body: "georgia"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/pageturn.scm"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    web_stage (max_width: "880") {
+        row (align: "center", gap: "12px") {
+            badge "📖 PAGE 1 OF 3 — PARCHMENT EDITION"
+            button "← All .scm Zen Demos" (href: "zen_scm_showcase.space", use: "page_turn_prev")
+        }
+
+        panel (padding: "40px", use: "scroll_reveal") {
+            h1 "Chapter I: The Art of Turning Pages" (align: "center")
+            p "Welcome to the native Book Page-Turn demo powered by modules/pageturn.scm. Click 'Next Page →' below (or hover over it to preview the corner dog-ear curl) to watch this warm parchment sheet peel away in 60 FPS GPU paper physics." (align: "center")
+
+            card "How It Works (Zero JavaScript)" (padding: "22px") {
+                p "1. Import @module { src: \"modules/pageturn.scm\" } in any .space page."
+                p "2. Every link click automatically triggers a smooth book page-turn transition."
+                p "3. Attach use: \"page_turn_next\", use: \"page_turn_prev\", or use: \"page_turn_curl\" to any button to control direction and curl speed."
+            }
+
+            row (align: "center", gap: "16px") {
+                button "Next Page: Chapter II →" (href: "zen_pageturn_ch2.space", use: "page_turn_next")
+                button "Slow Magazine Curl →" (href: "zen_pageturn_ch2.space", use: "page_turn_curl")
+            }
+        }
+    }
+}

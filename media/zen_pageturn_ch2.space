@@ -1,0 +1,49 @@
+space "Chapter II — Zero-JS Paper Physics (pageturn.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: light
+        background: #eef5f0
+        surface: #f8fcf9
+        border: rgba(21, 128, 61, 0.22)
+        text_primary: #14532d
+        text_muted: #4d7c5b
+        accent: #15803d
+        link_color: #15803d
+        font_heading: "georgia"
+        font_body: "georgia"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/pageturn.scm"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    web_stage (max_width: "880") {
+        row (align: "center", gap: "12px") {
+            badge "📖 PAGE 2 OF 3 — BOTANICAL SAGE EDITION"
+            button "← All .scm Zen Demos" (href: "zen_scm_showcase.space", use: "page_turn_prev")
+        }
+
+        panel (padding: "40px", use: "scroll_reveal") {
+            h1 "Chapter II: Zero-JS Paper Physics" (align: "center")
+            p "Notice how the previous parchment page peeled across the viewport, casting a feathered shadow onto this botanical sage sheet as the curved paper back glided past?" (align: "center")
+
+            grid (columns: "12", gap: "16px") {
+                card "Forward Flip" (span: "6", padding: "18px") {
+                    p "use: \"page_turn_next\" curls from right to left (680ms cubic ease-in-out) with a angled bottom-corner lift."
+                }
+                card "Backward Flip" (span: "6", padding: "18px") {
+                    p "use: \"page_turn_prev\" reverses the curl from left to right so going back feels like flipping back in a real book."
+                }
+            }
+
+            row (align: "center", gap: "16px") {
+                button "← Previous Page (Chapter I)" (href: "zen_pageturn_book.space", use: "page_turn_prev")
+                button "Next Page: Chapter III →" (href: "zen_pageturn_ch3.space", use: "page_turn_next")
+            }
+        }
+    }
+}

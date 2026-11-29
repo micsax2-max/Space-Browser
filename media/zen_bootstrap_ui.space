@@ -1,0 +1,123 @@
+space "Zen Interactive UI Kit — Bootstrap.js (.scm)" (version: "1.0.0", author: "SpaceIDE Showcase") {
+    @theme {
+        mode: light
+        background: #f8fafc
+        surface: #ffffff
+        border: rgba(79, 70, 229, 0.16)
+        text_primary: #0f172a
+        text_muted: #475569
+        accent: #4f46e5
+        link_color: #4f46e5
+        font_heading: "system-ui"
+        font_body: "system-ui"
+        font_mono: "consolas"
+    }
+
+    @module {
+        src: "modules/bootstrap.scm"
+    }
+
+    @module {
+        src: "modules/motion.scm"
+    }
+
+    @module {
+        src: "modules/jquery.scm"
+    }
+
+    @state {
+        bs_toast_open: "true"
+        bs_tab: "overview"
+        bs_acc_open: "1"
+        bs_modal_open: "false"
+    }
+
+    web_stage (max_width: "1080") {
+        row (align: "center", gap: "12px") {
+            badge "🟣 BOOTSTRAP.JS .SCM EDITION" (use: "bs_pulse_badge")
+            button "← All .scm Zen Demos" (href: "zen_scm_showcase.space")
+            button "Moment.js Dashboard →" (href: "zen_moment_dashboard.space")
+        }
+
+        card "🔔 Live Bootstrap Dismissible Toast Banner" (padding: "16px", visible_if: "bs_toast_open == true", use: "bs_toast") {
+            p "Welcome to the zero-JavaScript Bootstrap.js Zen Demo! Click Dismiss to hide this toast using native @state."
+            row (gap: "10px") {
+                button "✕ Dismiss Toast" (action: "set(bs_toast_open, \"false\")")
+            }
+        }
+
+        panel (padding: "32px", align: "center", use: "scroll_reveal") {
+            h1 "Zen Interactive UI Kit: Bootstrap.js Without JavaScript" (align: "center")
+            p "Accordions, interactive tab panels, dismissible toast notifications, and toggleable modal dialogs — powered cleanly by modules/bootstrap.scm and @state." (align: "center")
+            row (align: "center", gap: "12px") {
+                button "🪟 Open Bootstrap Modal" (action: "set(bs_modal_open, \"true\")")
+                button "🔔 Show Toast Again" (action: "set(bs_toast_open, \"true\")")
+            }
+        }
+
+        card "🪟 Bootstrap Modal Dialog" (padding: "24px", visible_if: "bs_modal_open == true", use: "bs_modal_fade") {
+            h3 "Clean Declarative Modal"
+            p "This modal dialog appears and disappears instantaneously with zero DOM manipulation or Bootstrap.min.js. Edit its text live in SpaceIDE!"
+            row (gap: "10px") {
+                button "Confirm & Close" (action: "set(bs_modal_open, \"false\")")
+                button "Cancel" (action: "set(bs_modal_open, \"false\")")
+            }
+        }
+
+        panel "📑 Interactive Tab Group (bs_tab)" (padding: "24px", use: "scroll_reveal") {
+            row (gap: "10px") {
+                button "Overview" (action: "set(bs_tab, \"overview\")")
+                button "Architecture" (action: "set(bs_tab, \"architecture\")")
+                button "Benchmarks" (action: "set(bs_tab, \"benchmarks\")")
+                button "Quickstart" (action: "set(bs_tab, \"quickstart\")")
+            }
+
+            card "Overview — Unified Markup & State" (padding: "20px", visible_if: "bs_tab == overview", use: "bs_modal_fade") {
+                p "In traditional web apps, wiring up Bootstrap tabs requires jQuery or Popper.js plus data-bs-toggle attributes. In .space, one @state key and visible_if handle it natively at 60 FPS."
+            }
+            card "Architecture — Native Rust GPU Engine" (padding: "20px", visible_if: "bs_tab == architecture", use: "bs_modal_fade") {
+                p "SpaceBrowser parses .space and .scm files directly into a typed Rust AST. State transitions immediately update layout without browser reflow or virtual DOM diffing."
+            }
+            card "Benchmarks — Instant Switching" (padding: "20px", visible_if: "bs_tab == benchmarks", use: "bs_modal_fade") {
+                p "Zero script parse time, zero hydration delay, and sub-5ms frame rendering even on complex multi-column Zen layouts."
+            }
+            card "Quickstart — Drop Into SpaceIDE" (padding: "20px", visible_if: "bs_tab == quickstart", use: "bs_modal_fade") {
+                p "Open SpaceIDE, click ✨ Extras ▾ → 🟣 Bootstrap.js UI (.scm), and insert an Accordion, Tab Group, Toast, or Modal onto any page in one click."
+            }
+        }
+
+        panel "🗂 Bootstrap Accordion / Collapse FAQ" (padding: "24px", use: "scroll_reveal") {
+            button "▾ 1. How do Bootstrap widgets work without Bootstrap.js?" (action: "set(bs_acc_open, \"1\")")
+            card (padding: "16px", visible_if: "bs_acc_open == 1", use: "bs_accordion") {
+                p "Every interactive widget uses @state variables, action buttons (set / toggle), visible_if guards, and smooth transitions from modules/bootstrap.scm."
+            }
+
+            button "▾ 2. Can I mix Bootstrap UI with GSAP and Moment.js?" (action: "set(bs_acc_open, \"2\")")
+            card (padding: "16px", visible_if: "bs_acc_open == 2", use: "bs_accordion") {
+                p "Yes! You can import multiple @module blocks in the same .space file—just like Rust modules—and combine presets freely across your page."
+            }
+
+            button "▾ 3. Are these components editable in SpaceIDE?" (action: "set(bs_acc_open, \"3\")")
+            card (padding: "16px", visible_if: "bs_acc_open == 3", use: "bs_accordion") {
+                p "Every card, button, and state key is live-editable in both the visual canvas and the SML code pane with full Undo/Redo."
+            }
+        }
+
+        grid (columns: "12", gap: "18px") {
+            card "⬆ Hover Card A" (span: "4", padding: "20px", use: "bs_hover_card") {
+                "Subtle accent highlight on hover via use: \"bs_hover_card\"."
+            }
+            card "⬆ Hover Card B" (span: "4", padding: "20px", use: "bs_hover_card") {
+                "Works seamlessly in light mode and dark mode themes."
+            }
+            card "⬆ Hover Card C" (span: "4", padding: "20px", use: "bs_hover_card") {
+                "Zero CSS frameworks or external CDN downloads required."
+            }
+        }
+
+        row (align: "center", gap: "12px") {
+            button "↑ Back to Top" (use: "jq_back_to_top")
+            button "Next: Moment.js Dashboard →" (href: "zen_moment_dashboard.space")
+        }
+    }
+}
