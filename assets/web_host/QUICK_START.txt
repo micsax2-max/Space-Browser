@@ -1,0 +1,21 @@
+========================================================================
+SPACE UNIVERSAL WEB HOST STARTER KIT (SML v1.1)
+Host Dynamic Full-Stack `.space` Websites on Any Web Host in 60 Seconds
+========================================================================
+
+WHAT'S IN THIS FOLDER (3 FILES):
+  1. .htaccess          — Routes any `*.space` file through `space_runtime.php`
+  2. space_runtime.php  — Standalone `@server` SQL runtime (zero setup!)
+  3. index.space        — Working live Bulletin Board written 100% in `.space`
+
+HOW TO PUBLISH ON ANY cPANEL / APACHE / LITESPEED HOST:
+  Step 1: Upload `.htaccess`, `space_runtime.php`, and `index.space` into
+          `public_html/` (or any subfolder like `public_html/mysite/`).
+  Step 2: Open `https://yourdomain.com/index.space` in SpaceBrowser!
+  Step 3: That's it! `my_space.sqlite` is created automatically on first
+          visit, `@server` is stripped before reaching visitors, and every
+          post you submit saves live to SQL!
+
+MOVING TO NATIVE RUST `space_host` LATER:
+  Simply delete `.htaccess` and `space_runtime.php` and drop your exact
+  same `.space` files into `space_host/space_root/` — zero code changes!
