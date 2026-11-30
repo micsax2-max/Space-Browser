@@ -154,4 +154,5 @@ pub enum IdeDialogOutcome {
     ImportLanguagePack(Result<(PathBuf, String), String>),
     ExportLanguageTemplate(Result<PathBuf, String>),
     LoadScmModule(PathBuf),
+    ExportWebHostBundle(PathBuf),
 }

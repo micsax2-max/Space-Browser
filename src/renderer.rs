@@ -6092,6 +6092,10 @@ impl SpaceBrowserApp {
                             | "portals"
                             | "guestbook"
                             | "sql_table"
+                            | "sql_repeat"
+                            | "sql_cards"
+                            | "sql_template"
+                            | "sql_view"
                             | "datatable"
                             | "sql"
                             | "compare"
@@ -12782,7 +12786,7 @@ impl SpaceBrowserApp {
                             .display()
                             .to_string()
                     });
-                let sql_query = node
+                let raw_sql_query = node
                     .raw_prop_clean("query")
                     .unwrap_or_else(|| {
                         let p = node.plain_text();
@@ -12793,6 +12797,11 @@ impl SpaceBrowserApp {
                             p
                         }
                     });
+                let mut sql_query = raw_sql_query;
+                for (sk, sv) in &self.state {
+                    sql_query = sql_query.replace(&format!("{{{{@state.{}}}}}", sk), sv);
+                    sql_query = sql_query.replace(&format!("@state.{}", sk), sv);
+                }
                 let title_lbl = node
                     .title
                     .clone()
@@ -13002,6 +13011,151 @@ impl SpaceBrowserApp {
                     self.sql_studio.query_input = sql_query;
                     self.sql_studio.table_title = title_lbl;
                     self.sql_studio.open = true;
+                }
+            }
+
+            // --- LIVE SQL TEMPLATE REPEATER (`sql_repeat` | `sql_cards` | `sql_template` | `sql_view`) ---
+            // Queries SQLite/MySQL/Postgres/HTTP JSON and renders child SML template nodes per row,
+            // substituting `{{column_name}}` placeholders and supporting `{{@state.key}}` in `query:`!
+            "sql_repeat" | "sql_cards" | "sql_template" | "sql_view" => {
+                fn apply_row_tokens(s: &str, cols: &[String], row: &[String]) -> String {
+                    let mut out = s.to_string();
+                    for (idx, col) in cols.iter().enumerate() {
+                        let val = row.get(idx).map(|v| v.as_str()).unwrap_or("");
+                        out = out.replace(&format!("{{{{{}}}}}", col), val);
+                    }
+                    out
+                }
+                fn bind_sml_node_row(node: &SmlNode, cols: &[String], row: &[String]) -> SmlNode {
+                    let mut out = node.clone();
+                    if let Some(t) = &out.title {
+                        out.title = Some(apply_row_tokens(t, cols, row));
+                    }
+                    for v in out.attrs.values_mut() {
+                        *v = apply_row_tokens(v, cols, row);
+                    }
+                    for v in out.props.values_mut() {
+                        *v = apply_row_tokens(v, cols, row);
+                    }
+                    for t in &mut out.body_text {
+                        *t = apply_row_tokens(t, cols, row);
+                    }
+                    out.children = out
+                        .children
+                        .iter()
+                        .map(|c| bind_sml_node_row(c, cols, row))
+                        .collect();
+                    out.items = out
+                        .items
+                        .iter()
+                        .map(|it| match it {
+                            crate::parser::SmlContentItem::Text(t) => {
+                                crate::parser::SmlContentItem::Text(apply_row_tokens(t, cols, row))
+                            }
+                            crate::parser::SmlContentItem::Child(c) => {
+                                crate::parser::SmlContentItem::Child(bind_sml_node_row(c, cols, row))
+                            }
+                        })
+                        .collect();
+                    out
+                }
+
+                let driver_str = node
+                    .raw_prop_clean("driver")
+                    .unwrap_or_else(|| "http".into());
+                let db_target = node
+                    .raw_prop_clean("database")
+                    .or_else(|| node.raw_prop_clean("db"))
+                    .or_else(|| node.clean_prop("src"))
+                    .unwrap_or_default();
+                let mut sql_query = node.raw_prop_clean("query").unwrap_or_default();
+                for (sk, sv) in &self.state {
+                    sql_query = sql_query.replace(&format!("{{{{@state.{}}}}}", sk), sv);
+                    sql_query = sql_query.replace(&format!("@state.{}", sk), sv);
+                }
+
+                let cache_key = format!("repeat|{}|{}|{}", driver_str, db_target, sql_query);
+                if !self.sql_table_cache.contains_key(&cache_key) {
+                    let drv = SqlDriver::from_str(&driver_str);
+                    let cfg = SqlConnectionConfig {
+                        driver: drv,
+                        connection_target: db_target.clone(),
+                        auth_token_or_user: node.raw_prop_clean("user").unwrap_or_default(),
+                        password: String::new(),
+                    };
+                    let res = execute_sql_query(&cfg, &sql_query, Some(&self.current_base_dir));
+                    self.sql_table_cache.insert(cache_key.clone(), res);
+                }
+
+                let cached = self.sql_table_cache.get(&cache_key).cloned();
+                let bf = self.theme.font_body.clone();
+                let mut should_refresh = false;
+                let has_frame = node.bool_prop("framed", false);
+
+                let render_rows = |renderer: &mut Self, ui: &mut egui::Ui, should_refresh: &mut bool| {
+                    ui.set_width(outer_w);
+                    ui.set_max_width(outer_w);
+                    if let Some(title_txt) = &node.title {
+                        if !title_txt.trim().is_empty() {
+                            ui.horizontal(|ui| {
+                                ui.label(
+                                    renderer
+                                        .styled_text(
+                                            title_txt,
+                                            &renderer.theme.font_heading.clone(),
+                                            16.0_f32,
+                                            renderer.theme.accent,
+                                        )
+                                        .strong(),
+                                );
+                                if ui.small_button("🔄").on_hover_text("Reload SQL rows").clicked() {
+                                    *should_refresh = true;
+                                }
+                            });
+                            ui.add_space(4.0_f32);
+                        }
+                    }
+
+                    match &cached {
+                        Some(Ok(res)) => {
+                            if res.rows.is_empty() {
+                                ui.label(renderer.styled_text(
+                                    node.raw_prop_clean("empty_text")
+                                        .as_deref()
+                                        .unwrap_or("No matching SQL records."),
+                                    &bf,
+                                    13.0_f32,
+                                    renderer.theme.text_muted,
+                                ));
+                            } else {
+                                for row in &res.rows {
+                                    for tmpl in &node.children {
+                                        let bound = bind_sml_node_row(tmpl, &res.columns, row);
+                                        renderer.render_sml_node(ctx, ui, &bound, time);
+                                    }
+                                }
+                            }
+                        }
+                        Some(Err(err)) => {
+                            ui.colored_label(
+                                Color32::from_rgb(248, 113, 113),
+                                format!("SQL Error: {}", err),
+                            );
+                        }
+                        None => {}
+                    }
+                };
+
+                if has_frame {
+                    self.card_frame().show(ui, |ui| {
+                        ui.vertical(|ui| render_rows(self, ui, &mut should_refresh));
+                    });
+                } else {
+                    ui.vertical(|ui| render_rows(self, ui, &mut should_refresh));
+                }
+
+                if should_refresh {
+                    self.sql_table_cache.remove(&cache_key);
                 }
             }
 

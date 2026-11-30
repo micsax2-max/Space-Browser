@@ -86,6 +86,12 @@ pub enum SqlStudioAction {
         columns: Vec<String>,
         rows: Vec<Vec<String>>,
     },
+    InsertServerRepeat {
+        database: String,
+        query: String,
+        title: String,
+        columns: Vec<String>,
+    },
 }
 
 pub struct SqlStudioState {
@@ -385,6 +391,24 @@ impl SqlStudioState {
                                 database: self.config.connection_target.clone(),
                                 query: self.query_input.trim().to_string(),
                                 title: self.table_title.clone(),
+                            };
+                        }
+                        if ui
+                            .button("➕ Insert @server + sql_repeat")
+                            .on_hover_text(
+                                "Inserts a v1.1 @server query block + sql_repeat card template ready for space_host or cPanel Web Host export!",
+                            )
+                            .clicked()
+                        {
+                            let cols = match &self.last_result {
+                                Some(Ok(r)) => r.columns.clone(),
+                                _ => Vec::new(),
+                            };
+                            action = SqlStudioAction::InsertServerRepeat {
+                                database: self.config.connection_target.clone(),
+                                query: self.query_input.trim().to_string(),
+                                title: self.table_title.clone(),
+                                columns: cols,
                             };
                         }
                         if let Some(Ok(res)) = &self.last_result {
@@ -914,10 +938,26 @@ fn execute_mysql_cli(config: &SqlConnectionConfig, sql: &str) -> Result<SqlQuery
     Ok(parse_delimited_records(&stdout, '\t', '\n', "MySQL"))
 }
 
+fn url_encode_query_param(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    for b in s.bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                out.push(b as char);
+            }
+            b' ' => out.push_str("%20"),
+            _ => out.push_str(&format!("%{:02X}", b)),
+        }
+    }
+    out
+}
+
 fn execute_http_json_sql(
     config: &SqlConnectionConfig,
     sql: &str,
 ) -> Result<SqlQueryResult, String> {
+    let target = config.connection_target.trim();
+    let ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) SpaceBrowser/1.0";
     let agent = ureq::AgentBuilder::new()
         .timeout_connect(Duration::from_secs(5))
         .timeout_read(Duration::from_secs(10))
@@ -928,7 +968,8 @@ fn execute_http_json_sql(
         .replace('\n', " ");
     let payload = format!("{{\"query\":\"{}\"}}", escaped_q);
     let mut req = agent
-        .post(config.connection_target.trim())
+        .post(target)
+        .set("User-Agent", ua)
         .set("Content-Type", "application/json")
         .set("Accept", "application/json, text/tab-separated-values, text/csv");
     if !config.auth_token_or_user.trim().is_empty() {
@@ -937,9 +978,34 @@ fn execute_http_json_sql(
             &format!("Bearer {}", config.auth_token_or_user.trim()),
         );
     }
-    let resp = req
-        .send_string(&payload)
-        .map_err(|e| format!("HTTP SQL request failed: {}", e))?;
+
+    let resp = match req.send_string(&payload) {
+        Ok(r) => r,
+        Err(post_err) => {
+            // Fallback to GET `?query=...&format=flat` when cPanel ModSecurity/WAF blocks POST
+            let sep = if target.contains('?') { '&' } else { '?' };
+            let get_url = format!(
+                "{}{}query={}&format=flat",
+                target,
+                sep,
+                url_encode_query_param(sql.trim())
+            );
+            let mut get_req = agent
+                .get(&get_url)
+                .set("User-Agent", ua)
+                .set("Accept", "application/json, text/tab-separated-values, text/csv");
+            if !config.auth_token_or_user.trim().is_empty() {
+                get_req = get_req.set(
+                    "Authorization",
+                    &format!("Bearer {}", config.auth_token_or_user.trim()),
+                );
+            }
+            get_req
+                .call()
+                .map_err(|get_err| format!("HTTP SQL request failed (POST: {}; GET: {})", post_err, get_err))?
+        }
+    };
+
     let body = resp
         .into_string()
         .map_err(|e| format!("Failed reading HTTP SQL response: {}", e))?;

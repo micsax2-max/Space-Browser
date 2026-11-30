@@ -30,6 +30,10 @@ use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
 use url::Url;
 
+const WEB_HOST_HTACCESS: &str = include_str!("../assets/web_host/.htaccess");
+const WEB_HOST_RUNTIME_PHP: &str = include_str!("../assets/web_host/space_runtime.php");
+const WEB_HOST_QUICK_START: &str = include_str!("../assets/web_host/QUICK_START.txt");
+
 const STARTER_IDE_SML: &str = r##"space "Untitled Studio Space" (version: "0.9.0", author: "SpaceIDE Creator", hide_title_banner: true) {
     @module {
         src: "media/modules/motion.scm"
@@ -5389,6 +5393,9 @@ impl SpaceIdeWorkspace {
                         self.ai_builder.picture_dir_input
                     );
                 }
+                IdeDialogOutcome::ExportWebHostBundle(folder_path) => {
+                    self.export_web_host_bundle(&folder_path);
+                }
                 IdeDialogOutcome::PickPageWallpaper(path) => {
                     self.preload_image_immediately(ctx, &path);
                     let src_str = path.display().to_string();
@@ -5474,6 +5481,118 @@ impl SpaceIdeWorkspace {
                 .map_err(|e| e.to_string());
             Some(IdeDialogOutcome::ImportLanguagePack(res))
         });
+    }
+
+    fn open_export_web_host_dialog(&self) {
+        let start_dir = self.base_dir.clone();
+        let ui_c = self.ui_ctx.clone();
+        self.dialog_queue.spawn_dialog(ui_c, move || {
+            rfd::FileDialog::new()
+                .set_directory(&start_dir)
+                .set_title("Select Destination Folder for Web Host Bundle (.space + @server)")
+                .pick_folder()
+                .map(IdeDialogOutcome::ExportWebHostBundle)
+        });
+    }
+
+    fn export_web_host_bundle(&mut self, dest_dir: &Path) {
+        if let Err(e) = std::fs::create_dir_all(dest_dir) {
+            self.status_message = format!("✖ Could not create export folder: {}", e);
+            return;
+        }
+        let page_name = self
+            .active_file_path
+            .as_ref()
+            .and_then(|p| p.file_name())
+            .and_then(|n| n.to_str())
+            .filter(|n| n.ends_with(".space") || n.ends_with(".sml"))
+            .unwrap_or("index.space");
+        let files: [(&str, &str); 4] = [
+            (".htaccess", WEB_HOST_HTACCESS),
+            ("space_runtime.php", WEB_HOST_RUNTIME_PHP),
+            ("QUICK_START.txt", WEB_HOST_QUICK_START),
+            (page_name, self.raw_sml.as_str()),
+        ];
+        for (name, contents) in files {
+            if let Err(e) = std::fs::write(dest_dir.join(name), contents) {
+                self.status_message = format!("✖ Failed writing {}: {}", name, e);
+                return;
+            }
+        }
+        self.status_message = format!(
+            "🚀 Exported Web Host Bundle ({} + .htaccess + space_runtime.php) to {}",
+            page_name,
+            dest_dir.display()
+        );
+    }
+
+    fn insert_server_repeat_block(
+        &mut self,
+        database: &str,
+        query: &str,
+        title: &str,
+        columns: &[String],
+    ) {
+        let clean_title = if title.trim().is_empty() {
+            "Live SQL Records"
+        } else {
+            title.trim()
+        };
+        let q_name: String = clean_title
+            .to_ascii_lowercase()
+            .chars()
+            .map(|c| if c.is_ascii_alphanumeric() { c } else { '_' })
+            .collect::<String>()
+            .trim_matches('_')
+            .to_string();
+        let q_name = if q_name.is_empty() {
+            "records".to_string()
+        } else {
+            q_name
+        };
+        let db_file = Path::new(database)
+            .file_name()
+            .and_then(|s| s.to_str())
+            .filter(|s| !s.is_empty())
+            .unwrap_or("my_space.sqlite");
+        let esc_sql = query.replace('\\', "\\\\").replace('"', "\\\"");
+        let col0 = columns.first().map(|s| s.as_str()).unwrap_or("title");
+        let col1 = columns.get(1).map(|s| s.as_str()).unwrap_or("category");
+        let col2 = columns.get(2).map(|s| s.as_str()).unwrap_or("description");
+
+        let server_snippet = format!(
+            "\n    @server {{\n        db: \"{}\"\n        query \"{}\" {{\n            sql: \"{}\"\n        }}\n    }}\n",
+            db_file, q_name, esc_sql
+        );
+        let repeat_snippet = format!(
+            "\n        panel \"{}\" (span: 12, wrap: true) {{\n            sql_repeat (from: \"{}\") {{\n                card \"{{{{{}}}}}\" (badge: \"{{{{{}}}}}\") {{\n                    p {{ \"{{{{{}}}}}\" }}\n                }}\n            }}\n        }}\n",
+            clean_title.replace('"', "\\\""),
+            q_name,
+            col0,
+            col1,
+            col2
+        );
+
+        let mut updated = self.raw_sml.clone();
+        if !updated.contains("@server") {
+            if let Some(brace_pos) = updated.find('{') {
+                updated.insert_str(brace_pos + 1, &server_snippet);
+            }
+        }
+        if let Some(last_brace) = updated.rfind('}') {
+            if let Some(prev_brace) = updated[..last_brace].rfind('}') {
+                updated.insert_str(prev_brace, &repeat_snippet);
+            } else {
+                updated.insert_str(last_brace, &repeat_snippet);
+            }
+        }
+        self.push_undo_snapshot();
+        self.raw_sml = updated;
+        self.reparse_ast();
+        self.status_message = format!(
+            "➕ Inserted @server query \"{}\" + sql_repeat cards (ready for space_host or 🚀 Export Web Host Bundle!)",
+            q_name
+        );
     }
 
     fn open_export_language_template_dialog(&self) {
@@ -6123,6 +6242,16 @@ impl SpaceIdeWorkspace {
                                     self.save_file(true);
                                     ui.close_menu();
                                 }
+                                if ui
+                                    .button("🚀 Export Web Host Bundle…")
+                                    .on_hover_text(
+                                        "Exports your .space page + .htaccess + space_runtime.php ready to upload to any cPanel web host!",
+                                    )
+                                    .clicked()
+                                {
+                                    self.open_export_web_host_dialog();
+                                    ui.close_menu();
+                                }
                                 ui.checkbox(
                                     &mut self.watch_file_on_disk,
                                     format!("🔄 {}", i18n::tr("Sync (Auto-Reload Disk Changes)")),
@@ -6427,6 +6556,16 @@ impl SpaceIdeWorkspace {
                             }
                             if ui.button(i18n::tr("💾 Save As… (⇧⌘S)")).clicked() {
                                 self.save_file(true);
+                                ui.close_menu();
+                            }
+                            if ui
+                                .button("🚀 Export Web Host Bundle…")
+                                .on_hover_text(
+                                    "Exports your .space page + .htaccess + space_runtime.php ready for any cPanel web host!",
+                                )
+                                .clicked()
+                            {
+                                self.open_export_web_host_dialog();
                                 ui.close_menu();
                             }
                             ui.checkbox(
@@ -8229,6 +8368,14 @@ impl SpaceIdeWorkspace {
                 rows,
             } => {
                 self.insert_sql_static_table(&title, &columns, &rows);
+            }
+            SqlStudioAction::InsertServerRepeat {
+                database,
+                query,
+                title,
+                columns,
+            } => {
+                self.insert_server_repeat_block(&database, &query, &title, &columns);
             }
         }
 
